@@ -725,8 +725,15 @@
         import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const appId = typeof __app_id !== 'undefined' ? __app_id : 'nguvan10-dangthoi';
-        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
-
+        const firebaseConfig = {
+  apiKey: "AIzaSyBkw56thZD-Z9E5tCXWqcqj4MnPU5iR-t0",
+  authDomain: "luyen-thi-ngu-van.firebaseapp.com",
+  projectId: "luyen-thi-ngu-van",
+  storageBucket: "luyen-thi-ngu-van.firebasestorage.app",
+  messagingSenderId: "956892226718",
+  appId: "1:956892226718:web:53b049fa47e8df8ac7c78f",
+  measurementId: "G-0CX7LGB9DQ"
+};
         window.cloudSync = {
             enabled: false,
             db: null,
