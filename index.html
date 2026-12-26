@@ -217,7 +217,7 @@
                     <i class="fa-solid fa-file-pen text-sakura-400 text-xl"></i>
                     <h3 id="exam-editor-title" class="font-serif text-lg font-bold">Thêm / Chỉnh sửa Đề Thi</h3>
                 </div>
-                <button onclick="closeExamEditor()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                <button type="button" onclick="closeExamEditor()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
@@ -256,8 +256,8 @@
                 </div>
             </div>
             <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-3">
-                <button onclick="closeExamEditor()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-200 transition">Hủy</button>
-                <button onclick="saveExam()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white font-semibold shadow-md transition">
+                <button type="button" onclick="closeExamEditor()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-200 transition">Hủy</button>
+                <button type="button" onclick="saveExam()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white font-semibold shadow-md transition">
                     <i class="fa-solid fa-floppy-disk mr-2"></i>Lưu Đề Thi
                 </button>
             </div>
@@ -269,7 +269,7 @@
         <div class="glass-card rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl fade-in">
             <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 flex justify-between items-center">
                 <h3 class="font-serif text-lg font-bold"><i class="fa-solid fa-award mr-2 text-amber-300"></i>Kết Quả Chấm Điểm Chi Tiết (AI)</h3>
-                <button onclick="closeResultModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                <button type="button" onclick="closeResultModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
             </div>
@@ -277,7 +277,7 @@
                 <!-- Nội dung kết quả sẽ được render bằng JS -->
             </div>
             <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
-                <button onclick="closeResultModal()" class="px-6 py-2.5 rounded-xl bg-slate-800 text-white font-semibold hover:bg-slate-700 transition">Đóng</button>
+                <button type="button" onclick="closeResultModal()" class="px-6 py-2.5 rounded-xl bg-slate-800 text-white font-semibold hover:bg-slate-700 transition">Đóng</button>
             </div>
         </div>
     </div>
@@ -441,7 +441,7 @@
                             <li><strong>Ẩn dụ:</strong> Gọi tên sự vật này bằng tên sự vật khác có nét tương đồng (so sánh ngầm).</li>
                             <li><strong>Hoán dụ:</strong> Dựa trên quan hệ gần gũi (bộ phận - toàn thể, vật chứa - vật bị chứa).</li>
                             <li><strong>Điệp ngữ:</strong> Lặp lại từ, cụm từ hoặc câu để nhấn mạnh ý và tạo nhịp điệu.</li>
-                            <li><strong>Liệt kê / Tương phản / Nói quá / Nói giảm nói tránh/.</strong></li>
+                            <li><strong>Liệt kê / Tương phản / Nói quá / Nói giảm nói tránh.</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -640,10 +640,10 @@
             <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-wrap items-center justify-between gap-4 border-l-4 border-amber-500">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Bảng điều khiển quản trị</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Xin chào, Cô Đặng Thời xinh gái </h2>
-                    <p class="text-sm text-slate-600 mt-1">Quản lý duyệt tài khoản học sinh, kho đề thi có hỗ trợ AI và bảng điểm (đồng bộ thời gian thực trên mọi thiết bị).</p>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Xin chào, Cô Đặng Thời</h2>
+                    <p class="text-sm text-slate-600 mt-1">Quản lý duyệt tài khoản học sinh, theo dõi trạng thái đang truy cập / dừng truy cập, kho đề thi có hỗ trợ AI và bảng điểm.</p>
                 </div>
-                <button onclick="openExamEditor()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 text-white font-semibold shadow-md hover:shadow-lg transition flex items-center gap-2">
+                <button type="button" onclick="openExamEditor()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 text-white font-semibold shadow-md hover:shadow-lg transition flex items-center gap-2">
                     <i class="fa-solid fa-plus"></i> Thêm / Tải Đề Thi Mới
                 </button>
             </div>
@@ -663,14 +663,18 @@
 
             <!-- Panel: Duyệt học sinh -->
             <div id="admin-panel-students" class="glass-card rounded-2xl p-6 overflow-x-auto">
-                <h3 class="font-bold text-lg text-slate-900 mb-4">Danh Sách Tài Khoản Học Sinh</h3>
-                <table class="w-full text-left text-sm min-w-[600px]">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-bold text-lg text-slate-900">Danh Sách Tài Khoản Học Sinh</h3>
+                    <div id="student-access-summary" class="flex flex-wrap items-center gap-2 text-xs font-semibold"></div>
+                </div>
+                <table class="w-full text-left text-sm min-w-[780px]">
                     <thead>
                         <tr class="border-b border-slate-200 text-slate-500">
                             <th class="py-3 px-2">Họ và tên</th>
                             <th class="py-3 px-2">Tên đăng nhập</th>
                             <th class="py-3 px-2">Lớp</th>
-                            <th class="py-3 px-2">Trạng thái</th>
+                            <th class="py-3 px-2">Trạng thái duyệt</th>
+                            <th class="py-3 px-2">Trạng thái truy cập</th>
                             <th class="py-3 px-2 text-right">Hành động</th>
                         </tr>
                     </thead>
@@ -680,14 +684,14 @@
 
             <!-- Panel: Kho đề thi -->
             <div id="admin-panel-exams" class="glass-card rounded-2xl p-6 hidden">
-    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-        <h3 class="font-bold text-lg text-slate-900">Quản Lý Kho Đề Thi</h3>
-        <button type="button" onclick="openExamEditor()" class="px-4 py-2 rounded-xl bg-sakura-500 hover:bg-sakura-600 text-white text-sm font-semibold transition">
-            <i class="fa-solid fa-plus mr-1"></i>Thêm đề mới
-        </button>
-    </div>
-    <div id="admin-exams-list" class="space-y-4"></div>
-</div>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                    <h3 class="font-bold text-lg text-slate-900">Quản Lý Kho Đề Thi</h3>
+                    <button type="button" onclick="openExamEditor()" class="px-4 py-2 rounded-xl bg-sakura-500 hover:bg-sakura-600 text-white text-sm font-semibold transition">
+                        <i class="fa-solid fa-plus mr-1"></i>Thêm đề mới
+                    </button>
+                </div>
+                <div id="admin-exams-list" class="space-y-4"></div>
+            </div>
 
             <!-- Panel: Bài làm & Điểm số -->
             <div id="admin-panel-submissions" class="glass-card rounded-2xl p-6 hidden overflow-x-auto">
@@ -760,9 +764,8 @@
                 onSnapshot(usersCol, (snap) => {
                     const list = [];
                     snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                    // Luôn đảm bảo tài khoản Cô Đặng Thời tồn tại
                     if (!list.some(u => u.username === 'Đặng Thời')) {
-                        const teacher = { id: 'gv-1', fullname: 'Cô Đặng Thời', username: 'Đặng Thời', password: '241998', role: 'teacher', className: 'Giáo viên', status: 'approved' };
+                        const teacher = { id: 'gv-1', fullname: 'Cô Đặng Thời', username: 'Đặng Thời', password: '241998', role: 'teacher', className: 'Giáo viên', status: 'approved', isOnline: true, lastSeen: Date.now() };
                         list.unshift(teacher);
                         this.saveUser(teacher);
                     }
@@ -782,7 +785,6 @@
                 onSnapshot(subsCol, (snap) => {
                     const list = [];
                     snap.forEach(d => list.push({ id: d.id, ...d.data() }));
-                    // Sắp xếp mới nhất lên đầu trong bộ nhớ JS
                     list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
                     window.onCloudSubmissionsUpdated(list);
                 }, (err) => console.error('Sync submissions error:', err));
@@ -834,7 +836,6 @@
             reset(initial = false) {
                 this.x = Math.random() * canvas.width;
                 this.y = initial ? Math.random() * canvas.height : -20;
-                // 60% tuyết trắng, 40% cánh hoa anh đào hồng nhạt
                 this.type = Math.random() > 0.4 ? 'snow' : 'petal';
                 this.size = this.type === 'snow' ? Math.random() * 2.8 + 1.2 : Math.random() * 5 + 4;
                 this.speedY = this.type === 'snow' ? Math.random() * 1.1 + 0.5 : Math.random() * 1.3 + 0.6;
@@ -861,7 +862,6 @@
                     ctx.arc(0, 0, this.size, 0, Math.PI * 2);
                     ctx.fill();
                 } else {
-                    // Vẽ cánh hoa anh đào mềm mại
                     ctx.rotate(this.angle);
                     ctx.fillStyle = Math.random() > 0.5 ? '#fda4af' : '#fecdd3';
                     ctx.beginPath();
@@ -884,10 +884,87 @@
             requestAnimationFrame(animateBg);
         }
 
+        const ONLINE_TIMEOUT_MS = 2 * 60 * 1000; // 2 phút không hoạt động coi như Dừng truy cập
+        let presenceHeartbeat = null;
+        let adminPresenceRefreshTimer = null;
+
+        function setUserPresence(userId, isOnline) {
+            const u = state.users.find(x => x.id === userId);
+            if (!u) return;
+            u.isOnline = Boolean(isOnline);
+            u.lastSeen = Date.now();
+            if (state.currentUser && state.currentUser.id === userId) {
+                state.currentUser.isOnline = u.isOnline;
+                state.currentUser.lastSeen = u.lastSeen;
+            }
+            saveState(state);
+            if (window.cloudSync && window.cloudSync.enabled) {
+                window.cloudSync.saveUser(u);
+            }
+        }
+
+        function startPresenceHeartbeat() {
+            stopPresenceHeartbeat();
+            if (!state.currentUser) return;
+            setUserPresence(state.currentUser.id, true);
+            presenceHeartbeat = setInterval(() => {
+                if (state.currentUser && !document.hidden) {
+                    setUserPresence(state.currentUser.id, true);
+                }
+            }, 30000);
+        }
+
+        function stopPresenceHeartbeat() {
+            if (presenceHeartbeat) {
+                clearInterval(presenceHeartbeat);
+                presenceHeartbeat = null;
+            }
+        }
+
+        function isUserCurrentlyOnline(userObj) {
+            if (!userObj || !userObj.isOnline) return false;
+            if (!userObj.lastSeen) return false;
+            return (Date.now() - userObj.lastSeen) <= ONLINE_TIMEOUT_MS;
+        }
+
+        function formatLastSeen(ts) {
+            if (!ts) return 'Chưa truy cập';
+            const diffSec = Math.floor((Date.now() - ts) / 1000);
+            if (diffSec < 60) return 'Vừa xong';
+            const diffMin = Math.floor(diffSec / 60);
+            if (diffMin < 60) return `${diffMin} phút trước`;
+            const diffHour = Math.floor(diffMin / 60);
+            if (diffHour < 24) return `${diffHour} giờ trước`;
+            return new Date(ts).toLocaleString('vi-VN');
+        }
+
+        window.addEventListener('beforeunload', () => {
+            if (state.currentUser) {
+                setUserPresence(state.currentUser.id, false);
+            }
+        });
+
+        document.addEventListener('visibilitychange', () => {
+            if (!state.currentUser) return;
+            if (document.hidden) {
+                setUserPresence(state.currentUser.id, false);
+            } else {
+                setUserPresence(state.currentUser.id, true);
+            }
+        });
+
         window.onload = function () {
             initParticles();
             animateBg();
             updateAuthUI();
+            if (state.currentUser) {
+                startPresenceHeartbeat();
+            }
+            adminPresenceRefreshTimer = setInterval(() => {
+                if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                    renderAdminStudents();
+                }
+            }, 15000);
             navigate('home');
         };
 
@@ -920,7 +997,6 @@
             if (!document.getElementById('view-practice').classList.contains('hidden') && !activeExam) {
                 renderPracticeView();
             }
-            // Nếu học sinh đang mở đúng đề mà cô Đặng Thời vừa sửa, tự động cập nhật nội dung đề
             if (activeExam) {
                 const updated = list.find(e => e.id === activeExam.id);
                 if (updated) {
@@ -949,7 +1025,7 @@
                 id: 'exam-1',
                 title: 'Đề luyện thi vào lớp 10 - Đề số 01 (Chuẩn cấu trúc)',
                 timeMinutes: 120,
-                content: `PHẦN I. ĐỌC HIỂU (4,0 điểm)
+                content: `PHẦN I. ĐỌC HIỂU (3,0 điểm)
 Đọc đoạn văn sau và thực hiện các yêu cầu bên dưới:
 "Thành công không phải là đích đến cuối cùng, thất bại cũng chẳng phải là vực thẳm kết thúc tất cả. Điều quan trọng nhất chính là lòng dũng cảm để bước tiếp. Mỗi vấp ngã trong tuổi trẻ là một bài học quý giá giúp ta hiểu rõ bản thân hơn và rèn luyện bản lĩnh vững vàng trước sóng gió cuộc đời."
 
@@ -986,10 +1062,8 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
             }
             const initial = {
                 users: [
-                    // Tài khoản Giáo viên mặc định duy nhất
-                    { id: 'gv-1', fullname: 'Cô Đặng Thời', username: 'Đặng Thời', password: '241998', role: 'teacher', className: 'Giáo viên', status: 'approved' },
-                    // Tài khoản HS mẫu đang chờ duyệt để GV dễ kiểm thử
-                    { id: 'hs-demo', fullname: 'Nguyễn Bảo An', username: 'baoan9a', password: '1234', role: 'student', className: '9A1', status: 'pending' }
+                    { id: 'gv-1', fullname: 'Cô Đặng Thời', username: 'Đặng Thời', password: '241998', role: 'teacher', className: 'Giáo viên', status: 'approved', isOnline: false, lastSeen: null },
+                    { id: 'hs-demo', fullname: 'Nguyễn Bảo An', username: 'baoan9a', password: '1234', role: 'student', className: '9A1', status: 'pending', isOnline: false, lastSeen: null }
                 ],
                 exams: defaultExams,
                 submissions: [],
@@ -1041,18 +1115,15 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
            4. ĐIỀU HƯỚNG & GIAO DIỆN
            ========================================================= */
         function navigate(viewId) {
-            // Kiểm tra quyền Admin
             if (viewId === 'admin' && (!state.currentUser || state.currentUser.role !== 'teacher')) {
                 showToast('Chỉ tài khoản cô Đặng Thời mới có quyền truy cập trang Quản trị.', 'error');
                 return;
             }
 
-            // Ẩn tất cả section
             document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
             const target = document.getElementById(`view-${viewId}`);
             if (target) target.classList.remove('hidden');
 
-            // Đánh dấu nút menu đang chọn
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 if (btn.dataset.nav === viewId) {
                     btn.classList.add('bg-white/20', 'text-white');
@@ -1118,8 +1189,23 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
                 showToast('Tên đăng nhập hoặc mật khẩu không chính xác!', 'error');
                 return;
             }
-            state.currentUser = { id: user.id, fullname: user.fullname, username: user.username, role: user.role, className: user.className, status: user.status };
+            user.isOnline = true;
+            user.lastSeen = Date.now();
+            state.currentUser = {
+                id: user.id,
+                fullname: user.fullname,
+                username: user.username,
+                role: user.role,
+                className: user.className,
+                status: user.status,
+                isOnline: true,
+                lastSeen: user.lastSeen
+            };
             saveState(state);
+            if (window.cloudSync && window.cloudSync.enabled) {
+                window.cloudSync.saveUser(user);
+            }
+            startPresenceHeartbeat();
             updateAuthUI();
             closeAuthModal();
             showToast(`Chào mừng ${user.fullname} đã đăng nhập!`, 'success');
@@ -1150,7 +1236,9 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
                 password,
                 role: 'student',
                 className,
-                status: 'pending' // Chờ giáo viên Đặng Thời duyệt
+                status: 'pending',
+                isOnline: false,
+                lastSeen: null
             };
             state.users.push(newUser);
             saveState(state);
@@ -1165,6 +1253,10 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
 
         function logout() {
             if (timerInterval) clearInterval(timerInterval);
+            stopPresenceHeartbeat();
+            if (state.currentUser) {
+                setUserPresence(state.currentUser.id, false);
+            }
             state.currentUser = null;
             saveState(state);
             updateAuthUI();
@@ -1228,7 +1320,6 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
                 return;
             }
 
-            // Làm mới trạng thái duyệt mới nhất từ state.users
             const freshUser = state.users.find(u => u.id === state.currentUser.id);
             if (freshUser) {
                 state.currentUser.status = freshUser.status;
@@ -1318,7 +1409,6 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
             uploadedStudentFile = file;
             document.getElementById('uploaded-file-name').textContent = `Đã tải lên: ${file.name}`;
 
-            // Nếu là file .txt thì đọc trực tiếp vào khung soạn thảo
             if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
                 const reader = new FileReader();
                 reader.onload = e => {
@@ -1342,7 +1432,7 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
            7. TÍCH HỢP GEMINI API (CHẤM ĐIỂM & CHUẨN HÓA ĐỀ THI)
            ========================================================= */
         async function callGeminiAPI(prompt, systemInstruction = '') {
-            const apiKey = ""; // Canvas sẽ tự động cung cấp khóa API ở runtime
+            const apiKey = "";
             const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
             const payload = {
@@ -1350,7 +1440,6 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
                 ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {})
             };
 
-            // Thử lại với exponential backoff nếu gặp giới hạn tạm thời
             const delays = [1000, 2000, 4000];
             for (let i = 0; i <= delays.length; i++) {
                 try {
@@ -1405,7 +1494,6 @@ Hãy trình bày rõ ràng theo cấu trúc:
 
                 const feedback = await callGeminiAPI(userPrompt, systemPrompt);
 
-                // Lưu kết quả vào danh sách bài nộp
                 const submission = {
                     id: 'sub-' + Date.now(),
                     createdAt: Date.now(),
@@ -1471,6 +1559,10 @@ Hãy trình bày rõ ràng theo cấu trúc:
         /* =========================================================
            8. TRANG QUẢN TRỊ GIÁO VIÊN (ĐẶNG THỜI)
            ========================================================= */
+        function isTeacherUser() {
+            return Boolean(state && state.currentUser && state.currentUser.role === 'teacher');
+        }
+
         function switchAdminTab(tab) {
             ['students', 'exams', 'submissions'].forEach(t => {
                 document.getElementById(`admin-panel-${t}`).classList.add('hidden');
@@ -1483,24 +1575,59 @@ Hãy trình bày rõ ràng theo cấu trúc:
 
         function renderAdminStudents() {
             const tbody = document.getElementById('admin-students-tbody');
+            const summaryEl = document.getElementById('student-access-summary');
             const students = state.users.filter(u => u.role === 'student');
+
+            if (summaryEl) {
+                const onlineCount = students.filter(isUserCurrentlyOnline).length;
+                const offlineCount = students.length - onlineCount;
+                summaryEl.innerHTML = `
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Đang truy cập: ${onlineCount}
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-200 text-slate-700">
+                        <span class="w-2 h-2 rounded-full bg-slate-400"></span>
+                        Dừng truy cập: ${offlineCount}
+                    </span>
+                `;
+            }
+
             if (students.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Chưa có học sinh nào đăng ký.</td></tr>`;
+                tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-slate-500">Chưa có học sinh nào đăng ký.</td></tr>`;
                 return;
             }
+
             tbody.innerHTML = students.map(s => {
                 const badge = s.status === 'approved'
                     ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Đã duyệt</span>`
                     : s.status === 'rejected'
                         ? `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Từ chối</span>`
                         : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Chờ duyệt</span>`;
+
+                const online = isUserCurrentlyOnline(s);
+                const accessBadge = online
+                    ? `<div class="inline-flex flex-col">
+                           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold w-fit">
+                               <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>Đang truy cập
+                           </span>
+                           <span class="text-[11px] text-emerald-600 mt-0.5 pl-1">${formatLastSeen(s.lastSeen)}</span>
+                       </div>`
+                    : `<div class="inline-flex flex-col">
+                           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200 text-slate-600 text-xs font-bold w-fit">
+                               <span class="w-2 h-2 rounded-full bg-slate-400"></span>Dừng truy cập
+                           </span>
+                           <span class="text-[11px] text-slate-400 mt-0.5 pl-1">${formatLastSeen(s.lastSeen)}</span>
+                       </div>`;
+
                 return `
                     <tr class="hover:bg-slate-50/80">
                         <td class="py-3 px-2 font-medium text-slate-900">${s.fullname}</td>
                         <td class="py-3 px-2 text-slate-600">${s.username}</td>
                         <td class="py-3 px-2 text-slate-600">${s.className}</td>
                         <td class="py-3 px-2">${badge}</td>
-                        <td class="py-3 px-2 text-right space-x-1">
+                        <td class="py-3 px-2">${accessBadge}</td>
+                        <td class="py-3 px-2 text-right space-x-1 whitespace-nowrap">
                             ${s.status !== 'approved' ? `<button onclick="updateStudentStatus('${s.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition">Duyệt</button>` : ''}
                             ${s.status === 'pending' ? `<button onclick="updateStudentStatus('${s.id}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition">Từ chối</button>` : ''}
                             <button onclick="deleteStudent('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">Xóa</button>
@@ -1533,108 +1660,186 @@ Hãy trình bày rõ ràng theo cấu trúc:
             showToast('Đã xóa tài khoản học sinh.', 'info');
         }
 
-        function isTeacherUser() {
-    return Boolean(state && state.currentUser && state.currentUser.role === 'teacher');
-}
+        function renderAdminExams() {
+            const container = document.getElementById('admin-exams-list');
+            if (!container) return;
 
-function renderAdminExams() {
-    const container = document.getElementById('admin-exams-list');
-    if (!container) return;
+            if (!isTeacherUser()) {
+                container.innerHTML = `<p class="text-sm text-rose-600">Chỉ tài khoản giáo viên mới có quyền sửa hoặc xóa đề thi.</p>`;
+                return;
+            }
 
-    if (!isTeacherUser()) {
-        container.innerHTML = `<p class="text-sm text-rose-600">Chỉ tài khoản giáo viên mới có quyền sửa hoặc xóa đề thi.</p>`;
-        return;
-    }
+            if (!Array.isArray(state.exams) || state.exams.length === 0) {
+                container.innerHTML = `<p class="text-sm text-slate-500">Chưa có đề thi nào trong kho.</p>`;
+                return;
+            }
 
-    if (!Array.isArray(state.exams) || state.exams.length === 0) {
-        container.innerHTML = `<p class="text-sm text-slate-500">Chưa có đề thi nào trong kho.</p>`;
-        return;
-    }
+            container.innerHTML = state.exams.map(e => {
+                const safeId = String(e.id).replace(/'/g, "\\'");
+                const safeTitle = String(e.title || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+                const contentLen = (e.content || '').length;
 
-    container.innerHTML = state.exams.map(e => {
-        const safeId = String(e.id).replace(/'/g, "\\'");
-        const safeTitle = String(e.title || '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;');
-        const contentLen = (e.content || '').length;
-
-        return `
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-4">
-                <div class="flex-1 min-w-[200px]">
-                    <h4 class="font-bold text-slate-900">${safeTitle}</h4>
-                    <p class="text-xs text-slate-500 mt-1">Thời gian: ${e.timeMinutes || 120} phút • Độ dài: ${contentLen} ký tự</p>
-                </div>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="openExamEditor('${safeId}')" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold transition">
-                        <i class="fa-solid fa-pen mr-1"></i>Sửa đề
-                    </button>
-                    <button type="button" onclick="deleteExam('${safeId}')" class="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
-                        <i class="fa-solid fa-trash mr-1"></i>Xóa
-                    </button>
-                </div>
-            </div>
-        `;
-    }).join('');
-}
-
-function openExamEditor(examId = null) {
-    if (!isTeacherUser()) {
-        showToast('Chỉ giáo viên mới có quyền chỉnh sửa đề thi.', 'error');
-        return;
-    }
-
-    const modal = document.getElementById('exam-editor-modal');
-    modal.classList.remove('hidden');
-    modal.classList.add('flex');
-
-    if (examId) {
-        const exam = state.exams.find(e => e.id === examId);
-        if (!exam) {
-            showToast('Không tìm thấy đề thi cần sửa.', 'error');
-            return;
+                return `
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-4">
+                        <div class="flex-1 min-w-[200px]">
+                            <h4 class="font-bold text-slate-900">${safeTitle}</h4>
+                            <p class="text-xs text-slate-500 mt-1">Thời gian: ${e.timeMinutes || 120} phút • Độ dài: ${contentLen} ký tự</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" onclick="openExamEditor('${safeId}')" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold transition">
+                                <i class="fa-solid fa-pen mr-1"></i>Sửa đề
+                            </button>
+                            <button type="button" onclick="deleteExam('${safeId}')" class="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+                                <i class="fa-solid fa-trash mr-1"></i>Xóa
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
         }
-        document.getElementById('exam-editor-title').textContent = 'Chỉnh Sửa Đề Thi';
-        document.getElementById('edit-exam-id').value = exam.id;
-        document.getElementById('edit-exam-title').value = exam.title || '';
-        document.getElementById('edit-exam-time').value = exam.timeMinutes || 120;
-        document.getElementById('edit-exam-content').value = exam.content || '';
-    } else {
-        document.getElementById('exam-editor-title').textContent = 'Thêm Đề Thi Mới';
-        document.getElementById('edit-exam-id').value = '';
-        document.getElementById('edit-exam-title').value = '';
-        document.getElementById('edit-exam-time').value = '120';
-        document.getElementById('edit-exam-content').value = '';
-    }
-}
 
-function deleteExam(id) {
-    if (!isTeacherUser()) {
-        showToast('Chỉ giáo viên mới có quyền xóa đề thi.', 'error');
-        return;
-    }
+        function openExamEditor(examId = null) {
+            if (!isTeacherUser()) {
+                showToast('Chỉ giáo viên mới có quyền chỉnh sửa đề thi.', 'error');
+                return;
+            }
 
-    const target = state.exams.find(e => e.id === id);
-    if (!target) return;
+            const modal = document.getElementById('exam-editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
 
-    const ok = window.confirm(`Xóa đề thi "${target.title}"?`);
-    if (!ok) return;
+            if (examId) {
+                const exam = state.exams.find(e => e.id === examId);
+                if (!exam) {
+                    showToast('Không tìm thấy đề thi cần sửa.', 'error');
+                    return;
+                }
+                document.getElementById('exam-editor-title').textContent = 'Chỉnh Sửa Đề Thi';
+                document.getElementById('edit-exam-id').value = exam.id;
+                document.getElementById('edit-exam-title').value = exam.title || '';
+                document.getElementById('edit-exam-time').value = exam.timeMinutes || 120;
+                document.getElementById('edit-exam-content').value = exam.content || '';
+            } else {
+                document.getElementById('exam-editor-title').textContent = 'Thêm Đề Thi Mới';
+                document.getElementById('edit-exam-id').value = '';
+                document.getElementById('edit-exam-title').value = '';
+                document.getElementById('edit-exam-time').value = '120';
+                document.getElementById('edit-exam-content').value = '';
+            }
+        }
 
-    state.exams = state.exams.filter(e => e.id !== id);
-    saveState(state);
+        function closeExamEditor() {
+            document.getElementById('exam-editor-modal').classList.add('hidden');
+            document.getElementById('exam-editor-modal').classList.remove('flex');
+        }
 
-    if (window.cloudSync && window.cloudSync.enabled) {
-        window.cloudSync.deleteExam(id);
-    }
+        function handleExamFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('edit-exam-content').value = e.target.result;
+                if (!document.getElementById('edit-exam-title').value) {
+                    document.getElementById('edit-exam-title').value = file.name.replace(/\.[^/.]+$/, '');
+                }
+                showToast('Đã tải nội dung đề thi từ tệp.', 'success');
+            };
+            reader.readAsText(file);
+        }
 
-    if (activeExam && activeExam.id === id) {
-        activeExam = null;
-        if (timerInterval) clearInterval(timerInterval);
-    }
+        async function aiFormatExam() {
+            const contentEl = document.getElementById('edit-exam-content');
+            const rawText = contentEl.value.trim();
+            if (!rawText) {
+                showToast('Vui lòng nhập hoặc tải nội dung đề thi trước khi chuẩn hóa.', 'warning');
+                return;
+            }
+            const btn = document.getElementById('ai-format-btn');
+            const oldHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> AI đang chuẩn hóa...`;
 
-    renderAdminExams();
-    showToast('Đã xóa đề thi khỏi kho.', 'info');
-}
+            try {
+                const prompt = `Hãy sửa lỗi chính tả và căn chỉnh lại bố cục đề thi Ngữ văn vào lớp 10 sau đây thật đẹp, chuẩn cấu trúc (PHẦN I. ĐỌC HIỂU, PHẦN II. LÀM VĂN, đánh số câu rõ ràng), giữ nguyên ý gốc và chỉ trả về văn bản đề thi hoàn chỉnh:\n\n${rawText}`;
+                const formatted = await callGeminiAPI(prompt, 'Bạn là chuyên gia biên tập đề thi Ngữ văn THCS Việt Nam.');
+                contentEl.value = formatted;
+                showToast('AI đã chuẩn hóa bố cục và chính tả đề thi thành công!', 'success');
+            } catch (err) {
+                showToast('Không thể kết nối AI lúc này, vui lòng thử lại sau.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
+
+        function saveExam() {
+            if (!isTeacherUser()) {
+                showToast('Chỉ tài khoản giáo viên mới có quyền lưu đề thi.', 'error');
+                return;
+            }
+
+            const id = document.getElementById('edit-exam-id').value;
+            const title = document.getElementById('edit-exam-title').value.trim();
+            const timeMinutes = parseInt(document.getElementById('edit-exam-time').value, 10) || 120;
+            const content = document.getElementById('edit-exam-content').value.trim();
+
+            if (!title || !content) {
+                showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung đề thi.', 'warning');
+                return;
+            }
+
+            if (id) {
+                const idx = state.exams.findIndex(e => e.id === id);
+                const updatedExam = { id, title, timeMinutes, content };
+                if (idx !== -1) state.exams[idx] = updatedExam;
+                if (window.cloudSync && window.cloudSync.enabled) {
+                    window.cloudSync.saveExam(updatedExam);
+                }
+                showToast('Đã cập nhật và đồng bộ đề thi lên mọi thiết bị!', 'success');
+            } else {
+                const newExam = { id: 'exam-' + Date.now(), title, timeMinutes, content };
+                state.exams.push(newExam);
+                if (window.cloudSync && window.cloudSync.enabled) {
+                    window.cloudSync.saveExam(newExam);
+                }
+                showToast('Đã thêm và đồng bộ đề thi mới lên mọi thiết bị!', 'success');
+            }
+
+            saveState(state);
+            closeExamEditor();
+            renderAdminExams();
+        }
+
+        function deleteExam(id) {
+            if (!isTeacherUser()) {
+                showToast('Chỉ giáo viên mới có quyền xóa đề thi.', 'error');
+                return;
+            }
+
+            const target = state.exams.find(e => e.id === id);
+            if (!target) return;
+
+            const ok = window.confirm(`Xóa đề thi "${target.title}"?`);
+            if (!ok) return;
+
+            state.exams = state.exams.filter(e => e.id !== id);
+            saveState(state);
+
+            if (window.cloudSync && window.cloudSync.enabled) {
+                window.cloudSync.deleteExam(id);
+            }
+
+            if (activeExam && activeExam.id === id) {
+                activeExam = null;
+                if (timerInterval) clearInterval(timerInterval);
+            }
+
+            renderAdminExams();
+            showToast('Đã xóa đề thi khỏi kho.', 'info');
+        }
 
         function renderAdminSubmissions() {
             const tbody = document.getElementById('admin-submissions-tbody');
