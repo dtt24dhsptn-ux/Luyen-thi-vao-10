@@ -441,7 +441,7 @@
                             <li><strong>Ẩn dụ:</strong> Gọi tên sự vật này bằng tên sự vật khác có nét tương đồng (so sánh ngầm).</li>
                             <li><strong>Hoán dụ:</strong> Dựa trên quan hệ gần gũi (bộ phận - toàn thể, vật chứa - vật bị chứa).</li>
                             <li><strong>Điệp ngữ:</strong> Lặp lại từ, cụm từ hoặc câu để nhấn mạnh ý và tạo nhịp điệu.</li>
-                            <li><strong>Liệt kê / Tương phản / Nói quá / Nói giảm nói tránh.</strong></li>
+                            <li><strong>Liệt kê / Tương phản / Nói quá / Nói giảm nói tránh/.</strong></li>
                         </ul>
                     </div>
                 </div>
@@ -640,7 +640,7 @@
             <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-wrap items-center justify-between gap-4 border-l-4 border-amber-500">
                 <div>
                     <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Bảng điều khiển quản trị</span>
-                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Xin chào, Cô Đặng Thời</h2>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Xin chào, Cô Đặng Thời xinh gái </h2>
                     <p class="text-sm text-slate-600 mt-1">Quản lý duyệt tài khoản học sinh, kho đề thi có hỗ trợ AI và bảng điểm (đồng bộ thời gian thực trên mọi thiết bị).</p>
                 </div>
                 <button onclick="openExamEditor()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 text-white font-semibold shadow-md hover:shadow-lg transition flex items-center gap-2">
@@ -680,9 +680,14 @@
 
             <!-- Panel: Kho đề thi -->
             <div id="admin-panel-exams" class="glass-card rounded-2xl p-6 hidden">
-                <h3 class="font-bold text-lg text-slate-900 mb-4">Quản Lý Kho Đề Thi</h3>
-                <div id="admin-exams-list" class="space-y-4"></div>
-            </div>
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <h3 class="font-bold text-lg text-slate-900">Quản Lý Kho Đề Thi</h3>
+        <button type="button" onclick="openExamEditor()" class="px-4 py-2 rounded-xl bg-sakura-500 hover:bg-sakura-600 text-white text-sm font-semibold transition">
+            <i class="fa-solid fa-plus mr-1"></i>Thêm đề mới
+        </button>
+    </div>
+    <div id="admin-exams-list" class="space-y-4"></div>
+</div>
 
             <!-- Panel: Bài làm & Điểm số -->
             <div id="admin-panel-submissions" class="glass-card rounded-2xl p-6 hidden overflow-x-auto">
@@ -944,7 +949,7 @@
                 id: 'exam-1',
                 title: 'Đề luyện thi vào lớp 10 - Đề số 01 (Chuẩn cấu trúc)',
                 timeMinutes: 120,
-                content: `PHẦN I. ĐỌC HIỂU (3,0 điểm)
+                content: `PHẦN I. ĐỌC HIỂU (4,0 điểm)
 Đọc đoạn văn sau và thực hiện các yêu cầu bên dưới:
 "Thành công không phải là đích đến cuối cùng, thất bại cũng chẳng phải là vực thẳm kết thúc tất cả. Điều quan trọng nhất chính là lòng dũng cảm để bước tiếp. Mỗi vấp ngã trong tuổi trẻ là một bài học quý giá giúp ta hiểu rõ bản thân hơn và rèn luyện bản lĩnh vững vàng trước sóng gió cuộc đời."
 
@@ -1528,132 +1533,108 @@ Hãy trình bày rõ ràng theo cấu trúc:
             showToast('Đã xóa tài khoản học sinh.', 'info');
         }
 
-        function renderAdminExams() {
-            const container = document.getElementById('admin-exams-list');
-            container.innerHTML = state.exams.map(e => `
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-4">
-                    <div class="flex-1 min-w-[200px]">
-                        <h4 class="font-bold text-slate-900">${e.title}</h4>
-                        <p class="text-xs text-slate-500 mt-1">Thời gian: ${e.timeMinutes} phút • Độ dài: ${e.content.length} ký tự</p>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <button onclick="openExamEditor('${e.id}')" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold transition">
-                            <i class="fa-solid fa-pen mr-1"></i>Sửa đề
-                        </button>
-                        <button onclick="deleteExam('${e.id}')" class="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
-                            <i class="fa-solid fa-trash mr-1"></i>Xóa
-                        </button>
-                    </div>
+        function isTeacherUser() {
+    return Boolean(state && state.currentUser && state.currentUser.role === 'teacher');
+}
+
+function renderAdminExams() {
+    const container = document.getElementById('admin-exams-list');
+    if (!container) return;
+
+    if (!isTeacherUser()) {
+        container.innerHTML = `<p class="text-sm text-rose-600">Chỉ tài khoản giáo viên mới có quyền sửa hoặc xóa đề thi.</p>`;
+        return;
+    }
+
+    if (!Array.isArray(state.exams) || state.exams.length === 0) {
+        container.innerHTML = `<p class="text-sm text-slate-500">Chưa có đề thi nào trong kho.</p>`;
+        return;
+    }
+
+    container.innerHTML = state.exams.map(e => {
+        const safeId = String(e.id).replace(/'/g, "\\'");
+        const safeTitle = String(e.title || '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+        const contentLen = (e.content || '').length;
+
+        return `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-4">
+                <div class="flex-1 min-w-[200px]">
+                    <h4 class="font-bold text-slate-900">${safeTitle}</h4>
+                    <p class="text-xs text-slate-500 mt-1">Thời gian: ${e.timeMinutes || 120} phút • Độ dài: ${contentLen} ký tự</p>
                 </div>
-            `).join('');
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="openExamEditor('${safeId}')" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold transition">
+                        <i class="fa-solid fa-pen mr-1"></i>Sửa đề
+                    </button>
+                    <button type="button" onclick="deleteExam('${safeId}')" class="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+                        <i class="fa-solid fa-trash mr-1"></i>Xóa
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function openExamEditor(examId = null) {
+    if (!isTeacherUser()) {
+        showToast('Chỉ giáo viên mới có quyền chỉnh sửa đề thi.', 'error');
+        return;
+    }
+
+    const modal = document.getElementById('exam-editor-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+
+    if (examId) {
+        const exam = state.exams.find(e => e.id === examId);
+        if (!exam) {
+            showToast('Không tìm thấy đề thi cần sửa.', 'error');
+            return;
         }
+        document.getElementById('exam-editor-title').textContent = 'Chỉnh Sửa Đề Thi';
+        document.getElementById('edit-exam-id').value = exam.id;
+        document.getElementById('edit-exam-title').value = exam.title || '';
+        document.getElementById('edit-exam-time').value = exam.timeMinutes || 120;
+        document.getElementById('edit-exam-content').value = exam.content || '';
+    } else {
+        document.getElementById('exam-editor-title').textContent = 'Thêm Đề Thi Mới';
+        document.getElementById('edit-exam-id').value = '';
+        document.getElementById('edit-exam-title').value = '';
+        document.getElementById('edit-exam-time').value = '120';
+        document.getElementById('edit-exam-content').value = '';
+    }
+}
 
-        function openExamEditor(examId = null) {
-            const modal = document.getElementById('exam-editor-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
+function deleteExam(id) {
+    if (!isTeacherUser()) {
+        showToast('Chỉ giáo viên mới có quyền xóa đề thi.', 'error');
+        return;
+    }
 
-            if (examId) {
-                const exam = state.exams.find(e => e.id === examId);
-                document.getElementById('exam-editor-title').textContent = 'Chỉnh Sửa Đề Thi';
-                document.getElementById('edit-exam-id').value = exam.id;
-                document.getElementById('edit-exam-title').value = exam.title;
-                document.getElementById('edit-exam-time').value = exam.timeMinutes;
-                document.getElementById('edit-exam-content').value = exam.content;
-            } else {
-                document.getElementById('exam-editor-title').textContent = 'Thêm Đề Thi Mới';
-                document.getElementById('edit-exam-id').value = '';
-                document.getElementById('edit-exam-title').value = '';
-                document.getElementById('edit-exam-time').value = '120';
-                document.getElementById('edit-exam-content').value = '';
-            }
-        }
+    const target = state.exams.find(e => e.id === id);
+    if (!target) return;
 
-        function closeExamEditor() {
-            document.getElementById('exam-editor-modal').classList.add('hidden');
-            document.getElementById('exam-editor-modal').classList.remove('flex');
-        }
+    const ok = window.confirm(`Xóa đề thi "${target.title}"?`);
+    if (!ok) return;
 
-        function handleExamFileUpload(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = e => {
-                document.getElementById('edit-exam-content').value = e.target.result;
-                if (!document.getElementById('edit-exam-title').value) {
-                    document.getElementById('edit-exam-title').value = file.name.replace(/\.[^/.]+$/, '');
-                }
-                showToast('Đã tải nội dung đề thi từ tệp.', 'success');
-            };
-            reader.readAsText(file);
-        }
+    state.exams = state.exams.filter(e => e.id !== id);
+    saveState(state);
 
-        async function aiFormatExam() {
-            const contentEl = document.getElementById('edit-exam-content');
-            const rawText = contentEl.value.trim();
-            if (!rawText) {
-                showToast('Vui lòng nhập hoặc tải nội dung đề thi trước khi chuẩn hóa.', 'warning');
-                return;
-            }
-            const btn = document.getElementById('ai-format-btn');
-            const oldHtml = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> AI đang chuẩn hóa...`;
+    if (window.cloudSync && window.cloudSync.enabled) {
+        window.cloudSync.deleteExam(id);
+    }
 
-            try {
-                const prompt = `Hãy sửa lỗi chính tả và căn chỉnh lại bố cục đề thi Ngữ văn vào lớp 10 sau đây thật đẹp, chuẩn cấu trúc (PHẦN I. ĐỌC HIỂU, PHẦN II. LÀM VĂN, đánh số câu rõ ràng), giữ nguyên ý gốc và chỉ trả về văn bản đề thi hoàn chỉnh:\n\n${rawText}`;
-                const formatted = await callGeminiAPI(prompt, 'Bạn là chuyên gia biên tập đề thi Ngữ văn THCS Việt Nam.');
-                contentEl.value = formatted;
-                showToast('AI đã chuẩn hóa bố cục và chính tả đề thi thành công!', 'success');
-            } catch (err) {
-                showToast('Không thể kết nối AI lúc này, vui lòng thử lại sau.', 'error');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = oldHtml;
-            }
-        }
+    if (activeExam && activeExam.id === id) {
+        activeExam = null;
+        if (timerInterval) clearInterval(timerInterval);
+    }
 
-        function saveExam() {
-            const id = document.getElementById('edit-exam-id').value;
-            const title = document.getElementById('edit-exam-title').value.trim();
-            const timeMinutes = parseInt(document.getElementById('edit-exam-time').value, 10) || 120;
-            const content = document.getElementById('edit-exam-content').value.trim();
-
-            if (!title || !content) {
-                showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung đề thi.', 'warning');
-                return;
-            }
-
-            if (id) {
-                const idx = state.exams.findIndex(e => e.id === id);
-                const updatedExam = { id, title, timeMinutes, content };
-                if (idx !== -1) state.exams[idx] = updatedExam;
-                if (window.cloudSync && window.cloudSync.enabled) {
-                    window.cloudSync.saveExam(updatedExam);
-                }
-                showToast('Đã cập nhật và đồng bộ đề thi lên mọi thiết bị!', 'success');
-            } else {
-                const newExam = { id: 'exam-' + Date.now(), title, timeMinutes, content };
-                state.exams.push(newExam);
-                if (window.cloudSync && window.cloudSync.enabled) {
-                    window.cloudSync.saveExam(newExam);
-                }
-                showToast('Đã thêm và đồng bộ đề thi mới lên mọi thiết bị!', 'success');
-            }
-            saveState(state);
-            closeExamEditor();
-            renderAdminExams();
-        }
-
-        function deleteExam(id) {
-            state.exams = state.exams.filter(e => e.id !== id);
-            saveState(state);
-            if (window.cloudSync && window.cloudSync.enabled) {
-                window.cloudSync.deleteExam(id);
-            }
-            renderAdminExams();
-            showToast('Đã xóa đề thi khỏi kho và đồng bộ.', 'info');
-        }
+    renderAdminExams();
+    showToast('Đã xóa đề thi khỏi kho.', 'info');
+}
 
         function renderAdminSubmissions() {
             const tbody = document.getElementById('admin-submissions-tbody');
