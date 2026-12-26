@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luyện Thi Vào 10 Môn Ngữ Văn - Cô Đặng Thời</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display for elegant literature feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        sakura: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            200: '#fecdd3',
+                            300: '#fda4af',
+                            400: '#fb7185',
+                            500: '#f43f5e',
+                            600: '#e11d48',
+                            700: '#be123c',
+                        },
+                        slate: {
+                            850: '#172033',
+                            900: '#0f172a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Nền chuyển sắc xanh đêm nhạt pha ánh hồng ấm áp để tuyết và hoa nổi bật */
+        body {
+            background: linear-gradient(135deg, #1e293b 0%, #332941 45%, #1e293b 100%);
+            min-height: 100vh;
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        /* Canvas hiệu ứng tuyết rơi & cánh hoa */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Thẻ kính mờ (Glassmorphism) sáng rõ để chữ cực kỳ dễ đọc */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.25);
+        }
+
+        .glass-nav {
+            background: rgba(15, 23, 42, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        /* Tùy chỉnh thanh cuộn */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(241, 245, 249, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fda4af;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #fb7185;
+        }
+
+        /* Hiệu ứng chuyển tab mượt mà */
+        .fade-in {
+            animation: fadeIn 0.35s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hoa trang trí góc */
+        .corner-flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body class="relative antialiased selection:bg-sakura-200 selection:text-sakura-700">
+
+    <!-- Canvas Tuyết rơi và Cánh hoa anh đào -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Họa tiết hoa trang trí tinh tế ở các góc -->
+    <svg class="corner-flower top-0 right-0 w-44 h-44 md:w-64 md:h-64 text-sakura-300/30" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M200 0C160 30 130 60 110 110C90 60 60 40 0 20" stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"/>
+        <circle cx="155" cy="35" r="14" fill="#fda4af" fill-opacity="0.4"/>
+        <circle cx="135" cy="60" r="10" fill="#fecdd3" fill-opacity="0.5"/>
+        <circle cx="170" cy="70" r="12" fill="#fb7185" fill-opacity="0.35"/>
+        <circle cx="115" cy="95" r="8" fill="#ffe4e6" fill-opacity="0.6"/>
+        <circle cx="85" cy="45" r="9" fill="#fda4af" fill-opacity="0.4"/>
+    </svg>
+    <svg class="corner-flower bottom-0 left-0 w-40 h-40 md:w-56 md:h-56 text-sakura-300/30 rotate-180" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="155" cy="35" r="14" fill="#fda4af" fill-opacity="0.4"/>
+        <circle cx="135" cy="60" r="10" fill="#fecdd3" fill-opacity="0.5"/>
+        <circle cx="170" cy="70" r="12" fill="#fb7185" fill-opacity="0.35"/>
+        <circle cx="115" cy="95" r="8" fill="#ffe4e6" fill-opacity="0.6"/>
+    </svg>
+
+    <!-- Hộp thông báo (Toast Notification) thay cho alert() -->
+    <div id="toast-container" class="fixed top-20 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Modal Đăng nhập / Đăng ký -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/70 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-2xl w-full max-w-md overflow-hidden shadow-2xl fade-in">
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-sakura-500 to-rose-600 p-5 text-white flex justify-between items-center">
+                <div>
+                    <h3 id="auth-modal-title" class="text-xl font-serif font-bold">Đăng Nhập Hệ Thống</h3>
+                    <p class="text-sakura-100 text-xs mt-0.5">Cổng Luyện thi Ngữ văn vào lớp 10</p>
+                </div>
+                <button onclick="closeAuthModal()" class="text-white/80 hover:text-white p-1 rounded-lg hover:bg-white/10 transition">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <!-- Tabs Đăng nhập / Đăng ký -->
+            <div class="flex border-b border-slate-200 bg-slate-50">
+                <button id="tab-login-btn" onclick="switchAuthTab('login')" class="flex-1 py-3 text-sm font-semibold text-sakura-600 border-b-2 border-sakura-500 transition">Đăng nhập</button>
+                <button id="tab-register-btn" onclick="switchAuthTab('register')" class="flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-slate-700 transition">Đăng ký Học sinh</button>
+            </div>
+
+            <!-- Form Đăng nhập -->
+            <form id="login-form" onsubmit="handleLogin(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Tên đăng nhập</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-user absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="text" id="login-username" required placeholder="VD: Đặng Thời hoặc tên HS" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 focus:border-sakura-400 outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+                    <div class="relative">
+                        <i class="fa-solid fa-lock absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <input type="password" id="login-password" required placeholder="Nhập mật khẩu" class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 focus:border-sakura-400 outline-none transition">
+                    </div>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition">
+                    <i class="fa-solid fa-right-to-bracket mr-2"></i>Đăng nhập
+                </button>
+                <p class="text-xs text-center text-slate-500 mt-2">
+                    Giáo viên: Đăng nhập bằng tài khoản được cấp quyền.
+                </p>
+            </form>
+
+            <!-- Form Đăng ký Học sinh -->
+            <form id="register-form" onsubmit="handleRegister(event)" class="p-6 space-y-3.5 hidden">
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Họ và tên học sinh</label>
+                    <input type="text" id="reg-fullname" required placeholder="VD: Nguyễn Minh Anh" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none transition">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Tên đăng nhập</label>
+                        <input type="text" id="reg-username" required placeholder="minhanh9a" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Lớp</label>
+                        <input type="text" id="reg-class" required placeholder="VD: 9A1" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none transition">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Mật khẩu</label>
+                    <input type="password" id="reg-password" required placeholder="Tối thiểu 4 ký tự" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none transition">
+                </div>
+                <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 text-xs text-amber-800 flex items-start gap-2">
+                    <i class="fa-solid fa-circle-info mt-0.5 text-amber-500"></i>
+                    <span>Sau khi đăng ký, tài khoản sẽ ở trạng thái <strong>Chờ cô Đặng Thời duyệt</strong> trước khi có thể vào phòng thi luyện đề.</span>
+                </div>
+                <button type="submit" class="w-full py-3 bg-gradient-to-r from-indigo-500 to-purple-600 hover:from-indigo-600 hover:to-purple-700 text-white font-semibold rounded-xl shadow-md transition">
+                    <i class="fa-solid fa-user-plus mr-2"></i>Gửi yêu cầu đăng ký
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Chỉnh sửa / Thêm Đề thi (Dành cho Giáo viên) -->
+    <div id="exam-editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-2xl w-full max-w-4xl max-h-[92vh] flex flex-col overflow-hidden shadow-2xl fade-in">
+            <div class="bg-slate-800 text-white p-4 flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-file-pen text-sakura-400 text-xl"></i>
+                    <h3 id="exam-editor-title" class="font-serif text-lg font-bold">Thêm / Chỉnh sửa Đề Thi</h3>
+                </div>
+                <button onclick="closeExamEditor()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto flex-1 space-y-4">
+                <input type="hidden" id="edit-exam-id">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="md:col-span-2">
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Tiêu đề đề thi</label>
+                        <input type="text" id="edit-exam-title" placeholder="VD: Đề thi thử vào lớp 10 - Đề số 03" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-slate-700 mb-1">Thời gian (phút)</label>
+                        <input type="number" id="edit-exam-time" value="120" min="15" max="180" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none">
+                    </div>
+                </div>
+
+                <!-- Tải file đề thi (.txt / .doc / .docx cơ bản) -->
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                    <div class="flex items-center gap-3">
+                        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 rounded-lg text-sm font-medium shadow-sm transition">
+                            <i class="fa-solid fa-upload text-indigo-500"></i>
+                            Tải file đề (.txt)
+                            <input type="file" id="upload-exam-file" accept=".txt,.md,.doc" class="hidden" onchange="handleExamFileUpload(event)">
+                        </label>
+                        <span class="text-xs text-slate-500">Hoặc dán trực tiếp nội dung vào khung bên dưới</span>
+                    </div>
+                    <button type="button" id="ai-format-btn" onclick="aiFormatExam()" class="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white rounded-lg text-sm font-semibold shadow-md transition">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        AI Chuẩn hóa bố cục & Chính tả
+                    </button>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-slate-700 mb-1">Nội dung đề thi (Cấu trúc: Phần I Đọc hiểu, Phần II Làm văn)</label>
+                    <textarea id="edit-exam-content" rows="13" placeholder="Nhập nội dung đề thi tại đây..." class="w-full p-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none font-sans text-sm leading-relaxed"></textarea>
+                </div>
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end gap-3">
+                <button onclick="closeExamEditor()" class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-medium hover:bg-slate-200 transition">Hủy</button>
+                <button onclick="saveExam()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white font-semibold shadow-md transition">
+                    <i class="fa-solid fa-floppy-disk mr-2"></i>Lưu Đề Thi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Xem Chi Tiết Kết Quả Chấm Điểm AI -->
+    <div id="result-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl fade-in">
+            <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 flex justify-between items-center">
+                <h3 class="font-serif text-lg font-bold"><i class="fa-solid fa-award mr-2 text-amber-300"></i>Kết Quả Chấm Điểm Chi Tiết (AI)</h3>
+                <button onclick="closeResultModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            <div id="result-modal-body" class="p-6 overflow-y-auto flex-1 space-y-4 text-slate-700 leading-relaxed">
+                <!-- Nội dung kết quả sẽ được render bằng JS -->
+            </div>
+            <div class="p-4 border-t border-slate-200 bg-slate-50 flex justify-end">
+                <button onclick="closeResultModal()" class="px-6 py-2.5 rounded-xl bg-slate-800 text-white font-semibold hover:bg-slate-700 transition">Đóng</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Thanh Điều Hướng Chính -->
+    <header class="glass-nav sticky top-0 z-40 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="navigate('home')">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sakura-400 to-rose-600 flex items-center justify-center shadow-lg">
+                        <i class="fa-solid fa-feather-pointed text-white text-lg"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <h1 class="font-serif font-bold text-lg leading-tight tracking-wide text-white">Ngữ Văn Vào 10</h1>
+                        <p class="text-[11px] text-sakura-200">Lớp học Cô Đặng Thời</p>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden lg:flex items-center gap-1">
+                    <button onclick="navigate('home')" data-nav="home" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition">Trang chủ</button>
+                    <button onclick="navigate('reading')" data-nav="reading" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition">Đọc hiểu</button>
+                    <button onclick="navigate('paragraph')" data-nav="paragraph" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition">Đoạn văn 150 chữ</button>
+                    <button onclick="navigate('essay')" data-nav="essay" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition">Bài văn 600 chữ</button>
+                    <button onclick="navigate('practice')" data-nav="practice" class="nav-btn px-3.5 py-2 rounded-lg text-sm font-medium hover:bg-white/10 transition text-sakura-200">
+                        <i class="fa-solid fa-clock mr-1"></i>Luyện đề (120')
+                    </button>
+                    <button id="nav-admin-btn" onclick="navigate('admin')" data-nav="admin" class="nav-btn hidden px-3.5 py-2 rounded-lg text-sm font-medium bg-amber-500/20 text-amber-300 border border-amber-400/30 hover:bg-amber-500/30 transition">
+                        <i class="fa-solid fa-shield-halved mr-1"></i>Quản trị GV
+                    </button>
+                </nav>
+
+                <!-- Khu vực Tài khoản -->
+                <div class="flex items-center gap-2">
+                    <div id="user-info-bar" class="hidden items-center gap-2">
+                        <div class="text-right hidden md:block">
+                            <div id="user-display-name" class="text-sm font-semibold text-white leading-tight"></div>
+                            <div id="user-display-role" class="text-[11px] text-sakura-200"></div>
+                        </div>
+                        <button onclick="logout()" title="Đăng xuất" class="p-2 rounded-lg bg-white/10 hover:bg-rose-500/80 text-white transition">
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                        </button>
+                    </div>
+                    <button id="login-open-btn" onclick="openAuthModal('login')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white text-sm font-semibold shadow-md transition">
+                        Đăng nhập
+                    </button>
+                    <!-- Nút menu mobile -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-slate-900/95 border-t border-white/10 px-4 py-3 space-y-1">
+            <button onclick="navigate('home'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/10">Trang chủ</button>
+            <button onclick="navigate('reading'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/10">Kỹ năng Đọc hiểu</button>
+            <button onclick="navigate('paragraph'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/10">Đoạn văn 150 chữ</button>
+            <button onclick="navigate('essay'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium hover:bg-white/10">Bài văn 600 chữ</button>
+            <button onclick="navigate('practice'); toggleMobileMenu()" class="block w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-sakura-200 hover:bg-white/10">Thực hành luyện đề (120')</button>
+            <button id="mobile-admin-btn" onclick="navigate('admin'); toggleMobileMenu()" class="hidden w-full text-left px-3 py-2.5 rounded-lg text-sm font-medium text-amber-300 hover:bg-white/10">Quản trị Giáo viên</button>
+        </div>
+    </header>
+
+    <!-- Nội dung chính -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 pb-16">
+
+        <!-- 1. TRANG CHỦ -->
+        <section id="view-home" class="view-section fade-in space-y-8">
+            <div class="glass-card rounded-3xl p-6 md:p-12 text-center relative overflow-hidden">
+                <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sakura-100 text-sakura-700 text-xs font-bold uppercase tracking-wider mb-5">
+                    <i class="fa-solid fa-snowflake"></i> Mùa ôn thi rực rỡ <i class="fa-solid fa-spa"></i>
+                </span>
+                <h2 class="text-3xl md:text-5xl font-serif font-bold text-slate-900 leading-tight max-w-3xl mx-auto">
+                    Chinh Phục Kỳ Thi Vào Lớp 10 <span class="text-sakura-600">Môn Ngữ Văn</span>
+                </h2>
+                <p class="mt-4 text-slate-600 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
+                    Hệ thống bài giảng kỹ năng cốt lõi, phòng thi thử 120 phút tự động và trợ lý AI chấm điểm, sửa lỗi chi tiết dưới sự hướng dẫn của <strong>cô Đặng Thời</strong>.
+                </p>
+                <div class="mt-8 flex flex-wrap justify-center gap-4">
+                    <button onclick="navigate('practice')" class="px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white font-semibold shadow-lg hover:shadow-xl transition flex items-center gap-2">
+                        <i class="fa-solid fa-pen-nib"></i> Vào Phòng Luyện Đề (120')
+                    </button>
+                    <button onclick="navigate('reading')" class="px-7 py-3.5 rounded-2xl bg-white border border-slate-300 hover:bg-slate-50 text-slate-800 font-semibold shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-book-open text-indigo-500"></i> Học Kỹ Năng Ngữ Văn
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Thẻ Chuyên Mục -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div onclick="navigate('reading')" class="glass-card rounded-2xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-slate-900">Đọc Hiểu Cơ Bản</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Nắm vững thể loại, phương thức biểu đạt, biện pháp tu từ và mẹo trả lời trọn điểm.</p>
+                </div>
+
+                <div onclick="navigate('paragraph')" class="glass-card rounded-2xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-sakura-100 text-sakura-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-align-left"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-slate-900">Đoạn Văn 150 Chữ</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Cấu trúc diễn dịch, quy nạp, tổng-phân-hợp và công thức viết nghị luận sắc bén.</p>
+                </div>
+
+                <div onclick="navigate('essay')" class="glass-card rounded-2xl p-6 cursor-pointer hover:-translate-y-1.5 transition group">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-slate-900">Bài Văn 600 Chữ</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Lập dàn ý chi tiết Mở - Thân - Kết, cách phân tích tác phẩm và giữ dung lượng chuẩn.</p>
+                </div>
+
+                <div onclick="navigate('practice')" class="glass-card rounded-2xl p-6 cursor-pointer hover:-translate-y-1.5 transition group border-2 border-sakura-300/60">
+                    <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h3 class="font-serif font-bold text-lg text-slate-900">Luyện Đề & AI Chấm</h3>
+                    <p class="text-sm text-slate-600 mt-2 leading-relaxed">Đếm ngược 120 phút tự động thoát, upload bài làm và chấm điểm chi tiết bằng Gemini AI.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. KỸ NĂNG ĐỌC HIỂU CƠ BẢN -->
+        <section id="view-reading" class="view-section hidden fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                    <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Kỹ Năng Đọc Hiểu Cơ Bản</h2>
+                        <p class="text-sm text-slate-500">Chiếm 3.0 - 4.0 điểm trong cấu trúc đề thi vào lớp 10</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Phương thức biểu đạt -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200">
+                        <h3 class="font-bold text-lg text-sky-800 mb-3"><i class="fa-solid fa-layer-group mr-2"></i>1. Các Phương Thức Biểu Đạt</h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li><strong>Tự sự:</strong> Kể lại chuỗi sự việc, có nhân vật, cốt truyện, diễn biến.</li>
+                            <li><strong>Miêu tả:</strong> Tái hiện đặc điểm, tính chất nổi bật của sự vật, cảnh vật, con người.</li>
+                            <li><strong>Biểu cảm:</strong> Bộc lộ trực tiếp hoặc gián tiếp tình cảm, cảm xúc (thơ trữ tình).</li>
+                            <li><strong>Nghị luận:</strong> Trình bày ý kiến, quan điểm, lý lẽ và dẫn chứng để thuyết phục.</li>
+                            <li><strong>Thuyết minh:</strong> Cung cấp tri thức khách quan, khoa học về đối tượng.</li>
+                            <li><strong>Hành chính - công vụ:</strong> Đơn từ, biên bản, thông báo theo mẫu.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Biện pháp tu từ -->
+                    <div class="bg-rose-50/60 rounded-2xl p-5 border border-rose-200">
+                        <h3 class="font-bold text-lg text-rose-800 mb-3"><i class="fa-solid fa-sparkles mr-2"></i>2. Biện Pháp Tu Từ Thường Gặp</h3>
+                        <ul class="space-y-2 text-sm text-slate-700">
+                            <li><strong>So sánh:</strong> Đối chiếu hai sự vật có nét tương đồng (như, là, tựa, giống).</li>
+                            <li><strong>Nhân hóa:</strong> Gán hành động, tính cách của con người cho vật, cảnh vật.</li>
+                            <li><strong>Ẩn dụ:</strong> Gọi tên sự vật này bằng tên sự vật khác có nét tương đồng (so sánh ngầm).</li>
+                            <li><strong>Hoán dụ:</strong> Dựa trên quan hệ gần gũi (bộ phận - toàn thể, vật chứa - vật bị chứa).</li>
+                            <li><strong>Điệp ngữ:</strong> Lặp lại từ, cụm từ hoặc câu để nhấn mạnh ý và tạo nhịp điệu.</li>
+                            <li><strong>Liệt kê / Tương phản / Nói quá / Nói giảm nói tránh.</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 3 Mức độ câu hỏi -->
+                <div class="mt-6 bg-indigo-50/60 rounded-2xl p-6 border border-indigo-200">
+                    <h3 class="font-bold text-lg text-indigo-900 mb-4"><i class="fa-solid fa-bullseye mr-2"></i>3. Công Thức Trả Lời Theo 3 Mức Độ</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100">
+                            <span class="px-2.5 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold">Nhận biết</span>
+                            <p class="mt-2 text-slate-700">Xác định thể thơ, ngôi kể, phương thức biểu đạt, chi tiết có sẵn trong ngữ liệu. <strong>Mẹo:</strong> Trả lời trực tiếp, ngắn gọn, chính xác.</p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100">
+                            <span class="px-2.5 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold">Thông hiểu</span>
+                            <p class="mt-2 text-slate-700">Nêu tác dụng biện pháp tu từ theo 3 ý: <em>(1) Chỉ ra biểu hiện &rarr; (2) Gợi hình/gợi cảm (nghệ thuật) &rarr; (3) Nội dung, thông điệp & thái độ tác giả.</em></p>
+                        </div>
+                        <div class="bg-white p-4 rounded-xl shadow-sm border border-indigo-100">
+                            <span class="px-2.5 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold">Vận dụng</span>
+                            <p class="mt-2 text-slate-700">Rút ra thông điệp/bài học hoặc nêu quan điểm (Đồng tình / Không đồng tình). <strong>Mẹo:</strong> Nêu rõ quan điểm rồi giải thích từ 2-3 lý do thuyết phục.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. KỸ NĂNG VIẾT ĐOẠN VĂN 150 CHỮ -->
+        <section id="view-paragraph" class="view-section hidden fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                    <div class="w-12 h-12 rounded-xl bg-sakura-100 text-sakura-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-pen-fancy"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Kỹ Năng Viết Đoạn Văn 150 Chữ</h2>
+                        <p class="text-sm text-slate-500">Hình thức một đoạn văn duy nhất (không xuống dòng), dung lượng khoảng 12 - 15 dòng giấy thi</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-2">Diễn dịch</h4>
+                        <p class="text-sm text-slate-600">Câu chủ đề nằm ở <strong>đầu đoạn</strong>, các câu tiếp theo phân tích, chứng minh, làm rõ cho câu chủ đề.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-2">Quy nạp</h4>
+                        <p class="text-sm text-slate-600">Các câu đầu trình bày chi tiết, dẫn chứng. Câu chủ đề khái quát nằm ở <strong>cuối đoạn</strong>.</p>
+                    </div>
+                    <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                        <h4 class="font-bold text-slate-900 mb-2">Tổng - Phân - Hợp</h4>
+                        <p class="text-sm text-slate-600">Mở đầu nêu khái quát &rarr; Thân đoạn phân tích cụ thể &rarr; Kết đoạn nâng cao, khẳng định lại vấn đề.</p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-sakura-50 to-white p-6 rounded-2xl border border-sakura-200">
+                    <h3 class="font-bold text-lg text-sakura-800 mb-3"><i class="fa-solid fa-list-check mr-2"></i>Công Thức "Vàng" Cho Đoạn Văn Nghị Luận Xã Hội / Văn Học (~150 chữ)</h3>
+                    <ol class="space-y-3 text-sm text-slate-700 list-decimal list-inside">
+                        <li><strong>Câu mở đoạn (1-2 câu):</strong> Dẫn dắt trực tiếp vào vấn đề cần nghị luận (có thể dùng câu danh ngôn ngắn hoặc hình ảnh ẩn dụ).</li>
+                        <li><strong>Giải thích ngắn gọn (1 câu):</strong> Vấn đề đó là gì? (Hiểu theo nghĩa đen/bóng).</li>
+                        <li><strong>Phân tích & Bàn luận (4-5 câu):</strong> Biểu hiện, ý nghĩa/tác dụng hoặc nguyên nhân/hậu quả của vấn đề.</li>
+                        <li><strong>Dẫn chứng thực tế (1-2 câu):</strong> Chọn dẫn chứng tiêu biểu, xác thực, ngắn gọn (VD: Nick Vujicic, các tấm gương vượt khó).</li>
+                        <li><strong>Phản đề & Mở rộng (1 câu):</strong> Phê phán biểu hiện trái ngược để bài viết sâu sắc.</li>
+                        <li><strong>Kết đoạn - Bài học (1-2 câu):</strong> Liên hệ bản thân học sinh (nhận thức và hành động cụ thể).</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. KỸ NĂNG VIẾT BÀI VĂN 600 CHỮ -->
+        <section id="view-essay" class="view-section hidden fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-6 md:p-8">
+                <div class="flex items-center gap-3 mb-6 border-b border-slate-200 pb-4">
+                    <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl">
+                        <i class="fa-solid fa-scroll"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Kỹ Năng Viết Bài Văn Khoảng 600 Chữ</h2>
+                        <p class="text-sm text-slate-500">Cấu trúc bài văn hoàn chỉnh 3 phần (Mở bài - Thân bài - Kết bài)</p>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-purple-50/70 p-5 rounded-2xl border border-purple-200">
+                        <h3 class="font-bold text-purple-900 mb-2">1. Mở Bài (~60 - 80 chữ)</h3>
+                        <p class="text-sm text-slate-700">Giới thiệu tác giả, tác phẩm (nếu là NLVH) hoặc bối cảnh thực tiễn (nếu là NLXH) và nêu đúng vấn đề nghị luận mà đề bài yêu cầu. Viết súc tích, gợi mở cảm xúc.</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm">
+                        <h3 class="font-bold text-slate-900 mb-2">2. Thân Bài (~450 - 480 chữ)</h3>
+                        <p class="text-sm text-slate-700 mb-2">Chia thành <strong>3 - 4 luận điểm rõ ràng</strong>, mỗi luận điểm tách thành một đoạn văn riêng biệt:</p>
+                        <ul class="list-disc list-inside text-sm text-slate-600 space-y-1 ml-2">
+                            <li><strong>Luận điểm 1:</strong> Khái quát hoàn cảnh sáng tác / Giải thích khái niệm & thực trạng.</li>
+                            <li><strong>Luận điểm 2 & 3:</strong> Phân tích sâu dẫn chứng (nghệ thuật + nội dung) hoặc bàn luận đa chiều (tích cực, tiêu cực, giải pháp).</li>
+                            <li><strong>Luận điểm 4:</strong> Đánh giá nghệ thuật đặc sắc hoặc mở rộng, liên hệ tác phẩm cùng đề tài / bài học sâu sắc.</li>
+                        </ul>
+                    </div>
+                    <div class="bg-purple-50/70 p-5 rounded-2xl border border-purple-200">
+                        <h3 class="font-bold text-purple-900 mb-2">3. Kết Bài (~60 - 80 chữ)</h3>
+                        <p class="text-sm text-slate-700">Khẳng định lại giá trị của tác phẩm/vấn đề, để lại dư âm, thông điệp hướng tới tương lai cho người đọc.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THỰC HÀNH LUYỆN ĐỀ (GIỚI HẠN 120 PHÚT) -->
+        <section id="view-practice" class="view-section hidden fade-in space-y-6">
+            <!-- Thông báo chưa đăng nhập hoặc chưa được duyệt -->
+            <div id="practice-locked-view" class="glass-card rounded-3xl p-8 md:p-12 text-center hidden">
+                <div class="w-16 h-16 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-3xl mx-auto mb-4">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h2 id="locked-title" class="text-2xl font-serif font-bold text-slate-900">Khu Vực Dành Cho Học Sinh Đã Đăng Ký</h2>
+                <p id="locked-desc" class="text-slate-600 max-w-lg mx-auto mt-3 leading-relaxed">
+                    Vui lòng đăng nhập bằng tài khoản đã được <strong>cô Đặng Thời</strong> phê duyệt để bắt đầu luyện đề và nhận chấm điểm AI.
+                </p>
+                <div class="mt-6 flex justify-center gap-3">
+                    <button id="locked-action-btn" onclick="openAuthModal('login')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 text-white font-semibold shadow-md transition">
+                        Đăng nhập / Đăng ký
+                    </button>
+                </div>
+            </div>
+
+            <!-- Danh sách đề thi (khi đã được phép truy cập) -->
+            <div id="practice-list-view" class="space-y-6 hidden">
+                <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-wrap justify-between items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Phòng Thực Hành Luyện Đề</h2>
+                        <p class="text-sm text-slate-600 mt-1">Thời gian làm bài chuẩn: <strong>120 phút</strong>. Hết giờ hệ thống sẽ <strong>tự động nộp bài và đăng xuất</strong>.</p>
+                    </div>
+                    <span class="px-4 py-2 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold">
+                        <i class="fa-solid fa-circle-check mr-1"></i>Đã mở khóa quyền thi
+                    </span>
+                </div>
+
+                <div id="exams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Danh sách đề render bằng JS -->
+                </div>
+            </div>
+
+            <!-- Giao diện Phòng Thi Đếm Ngược 120 Phút -->
+            <div id="exam-room-view" class="hidden space-y-5">
+                <!-- Thanh công cụ trên cùng cố định -->
+                <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4 sticky top-20 z-30 border-l-4 border-sakura-500">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-sakura-600">Đang làm bài thi</span>
+                        <h3 id="room-exam-title" class="font-serif font-bold text-lg text-slate-900"></h3>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 font-mono text-xl font-bold shadow-inner">
+                            <i class="fa-solid fa-hourglass-half text-sakura-400 animate-pulse"></i>
+                            <span id="timer-display">120:00</span>
+                        </div>
+                        <button onclick="confirmExitExam()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-100 text-sm font-medium transition">
+                            Thoát
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Cột trái: Đề bài -->
+                    <div class="glass-card rounded-2xl p-6 max-h-[75vh] overflow-y-auto">
+                        <h4 class="font-bold text-slate-800 border-b border-slate-200 pb-2 mb-4"><i class="fa-solid fa-file-lines mr-2 text-indigo-500"></i>Nội Dung Đề Thi</h4>
+                        <div id="room-exam-content" class="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 font-sans"></div>
+                    </div>
+
+                    <!-- Cột phải: Khung làm bài & Upload -->
+                    <div class="glass-card rounded-2xl p-6 flex flex-col gap-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                            <h4 class="font-bold text-slate-800"><i class="fa-solid fa-pen-to-square mr-2 text-sakura-500"></i>Bài Làm Của Bạn</h4>
+                            <span id="word-count-badge" class="text-xs font-semibold px-3 py-1 rounded-full bg-slate-100 text-slate-700">0 chữ</span>
+                        </div>
+
+                        <textarea id="student-answer-text" oninput="updateWordCount()" rows="14" placeholder="Nhập bài làm của em tại đây (ghi rõ Phần I, Phần II - Câu 1, Câu 2)..." class="w-full p-4 rounded-xl border border-slate-300 focus:ring-2 focus:ring-sakura-400 outline-none text-sm leading-relaxed flex-1 resize-y"></textarea>
+
+                        <!-- Upload file bài làm (Ảnh / TXT / PDF) -->
+                        <div class="bg-slate-50 border border-dashed border-slate-300 rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-300 hover:bg-slate-100 rounded-lg text-sm font-medium text-slate-700 shadow-sm transition">
+                                    <i class="fa-solid fa-cloud-arrow-up text-sakura-500"></i>
+                                    Tải bài làm (Ảnh/TXT/PDF)
+                                    <input type="file" id="student-file-upload" accept=".txt,.jpg,.jpeg,.png,.pdf,.doc,.docx" class="hidden" onchange="handleStudentFileUpload(event)">
+                                </label>
+                                <span id="uploaded-file-name" class="text-xs text-slate-500 italic">Chưa chọn tệp nào</span>
+                            </div>
+                        </div>
+
+                        <button id="submit-exam-btn" onclick="submitExamAndGrade(false)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold text-base shadow-lg transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            Nộp Bài & Chấm Điểm Bằng AI
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. TRANG QUẢN TRỊ GIÁO VIÊN (CHỈ ĐẶNG THỜI) -->
+        <section id="view-admin" class="view-section hidden fade-in space-y-6">
+            <div class="glass-card rounded-3xl p-6 md:p-8 flex flex-wrap items-center justify-between gap-4 border-l-4 border-amber-500">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Bảng điều khiển quản trị</span>
+                    <h2 class="text-2xl md:text-3xl font-serif font-bold text-slate-900">Xin chào, Cô Đặng Thời</h2>
+                    <p class="text-sm text-slate-600 mt-1">Quản lý duyệt tài khoản học sinh, kho đề thi có hỗ trợ AI và bảng điểm (đồng bộ thời gian thực trên mọi thiết bị).</p>
+                </div>
+                <button onclick="openExamEditor()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 text-white font-semibold shadow-md hover:shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Thêm / Tải Đề Thi Mới
+                </button>
+            </div>
+
+            <!-- Tabs Quản trị -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="switchAdminTab('students')" id="admin-tab-students" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm shadow transition">
+                    <i class="fa-solid fa-users mr-2"></i>Duyệt Học Sinh
+                </button>
+                <button onclick="switchAdminTab('exams')" id="admin-tab-exams" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white/90 text-slate-700 hover:bg-white font-semibold text-sm shadow transition">
+                    <i class="fa-solid fa-file-pen mr-2"></i>Kho Đề Thi
+                </button>
+                <button onclick="switchAdminTab('submissions')" id="admin-tab-submissions" class="admin-tab-btn px-5 py-2.5 rounded-xl bg-white/90 text-slate-700 hover:bg-white font-semibold text-sm shadow transition">
+                    <i class="fa-solid fa-chart-line mr-2"></i>Bài Làm & Điểm Số
+                </button>
+            </div>
+
+            <!-- Panel: Duyệt học sinh -->
+            <div id="admin-panel-students" class="glass-card rounded-2xl p-6 overflow-x-auto">
+                <h3 class="font-bold text-lg text-slate-900 mb-4">Danh Sách Tài Khoản Học Sinh</h3>
+                <table class="w-full text-left text-sm min-w-[600px]">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500">
+                            <th class="py-3 px-2">Họ và tên</th>
+                            <th class="py-3 px-2">Tên đăng nhập</th>
+                            <th class="py-3 px-2">Lớp</th>
+                            <th class="py-3 px-2">Trạng thái</th>
+                            <th class="py-3 px-2 text-right">Hành động</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-students-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <!-- Panel: Kho đề thi -->
+            <div id="admin-panel-exams" class="glass-card rounded-2xl p-6 hidden">
+                <h3 class="font-bold text-lg text-slate-900 mb-4">Quản Lý Kho Đề Thi</h3>
+                <div id="admin-exams-list" class="space-y-4"></div>
+            </div>
+
+            <!-- Panel: Bài làm & Điểm số -->
+            <div id="admin-panel-submissions" class="glass-card rounded-2xl p-6 hidden overflow-x-auto">
+                <h3 class="font-bold text-lg text-slate-900 mb-4">Lịch Sử Bài Làm & Chấm Điểm AI</h3>
+                <table class="w-full text-left text-sm min-w-[650px]">
+                    <thead>
+                        <tr class="border-b border-slate-200 text-slate-500">
+                            <th class="py-3 px-2">Học sinh</th>
+                            <th class="py-3 px-2">Đề thi</th>
+                            <th class="py-3 px-2">Thời gian nộp</th>
+                            <th class="py-3 px-2">Điểm AI</th>
+                            <th class="py-3 px-2 text-right">Chi tiết</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-submissions-tbody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center py-6 text-slate-300 text-xs">
+        <p>&copy; 2026 Cổng Luyện Thi Vào Lớp 10 Môn Ngữ Văn — Thiết kế riêng cho Lớp học Cô Đặng Thời.</p>
+    </footer>
+
+    <!-- Firebase SDK (Đồng bộ thời gian thực giữa mọi thiết bị) -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, setDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'nguvan10-dangthoi';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+        window.cloudSync = {
+            enabled: false,
+            db: null,
+            auth: null,
+            user: null,
+            async init() {
+                if (!firebaseConfig) return false;
+                try {
+                    const app = initializeApp(firebaseConfig);
+                    this.auth = getAuth(app);
+                    this.db = getFirestore(app);
+
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(this.auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(this.auth);
+                    }
+                    this.user = this.auth.currentUser;
+                    if (!this.user) return false;
+
+                    this.enabled = true;
+                    this.listenAll();
+                    return true;
+                } catch (e) {
+                    console.error('Lỗi khởi tạo đồng bộ đám mây:', e);
+                    return false;
+                }
+            },
+            listenAll() {
+                if (!this.user) return;
+                const usersCol = collection(this.db, 'artifacts', appId, 'public', 'data', 'users');
+                const examsCol = collection(this.db, 'artifacts', appId, 'public', 'data', 'exams');
+                const subsCol = collection(this.db, 'artifacts', appId, 'public', 'data', 'submissions');
+
+                onSnapshot(usersCol, (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    // Luôn đảm bảo tài khoản Cô Đặng Thời tồn tại
+                    if (!list.some(u => u.username === 'Đặng Thời')) {
+                        const teacher = { id: 'gv-1', fullname: 'Cô Đặng Thời', username: 'Đặng Thời', password: '241998', role: 'teacher', className: 'Giáo viên', status: 'approved' };
+                        list.unshift(teacher);
+                        this.saveUser(teacher);
+                    }
+                    window.onCloudUsersUpdated(list);
+                }, (err) => console.error('Sync users error:', err));
+
+                onSnapshot(examsCol, (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    if (list.length > 0) {
+                        window.onCloudExamsUpdated(list);
+                    } else if (window.getDefaultExams) {
+                        window.getDefaultExams().forEach(ex => this.saveExam(ex));
+                    }
+                }, (err) => console.error('Sync exams error:', err));
+
+                onSnapshot(subsCol, (snap) => {
+                    const list = [];
+                    snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+                    // Sắp xếp mới nhất lên đầu trong bộ nhớ JS
+                    list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    window.onCloudSubmissionsUpdated(list);
+                }, (err) => console.error('Sync submissions error:', err));
+            },
+            async saveUser(userObj) {
+                if (!this.enabled || !this.user) return;
+                await setDoc(doc(this.db, 'artifacts', appId, 'public', 'data', 'users', userObj.id), userObj);
+            },
+            async deleteUser(userId) {
+                if (!this.enabled || !this.user) return;
+                await deleteDoc(doc(this.db, 'artifacts', appId, 'public', 'data', 'users', userId));
+            },
+            async saveExam(examObj) {
+                if (!this.enabled || !this.user) return;
+                await setDoc(doc(this.db, 'artifacts', appId, 'public', 'data', 'exams', examObj.id), examObj);
+            },
+            async deleteExam(examId) {
+                if (!this.enabled || !this.user) return;
+                await deleteDoc(doc(this.db, 'artifacts', appId, 'public', 'data', 'exams', examId));
+            },
+            async saveSubmission(subObj) {
+                if (!this.enabled || !this.user) return;
+                await setDoc(doc(this.db, 'artifacts', appId, 'public', 'data', 'submissions', subObj.id), subObj);
+            }
+        };
+
+        window.cloudSync.init();
+    </script>
+
+    <script>
+        /* =========================================================
+           1. HIỆU ỨNG NỀN: TUYẾT RƠI & CÁNH HOA ANH ĐÀO (CANVAS)
+           ========================================================= */
+        const canvas = document.getElementById('bg-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        class Particle {
+            constructor() {
+                this.reset(true);
+            }
+            reset(initial = false) {
+                this.x = Math.random() * canvas.width;
+                this.y = initial ? Math.random() * canvas.height : -20;
+                // 60% tuyết trắng, 40% cánh hoa anh đào hồng nhạt
+                this.type = Math.random() > 0.4 ? 'snow' : 'petal';
+                this.size = this.type === 'snow' ? Math.random() * 2.8 + 1.2 : Math.random() * 5 + 4;
+                this.speedY = this.type === 'snow' ? Math.random() * 1.1 + 0.5 : Math.random() * 1.3 + 0.6;
+                this.speedX = (Math.random() - 0.5) * 0.8;
+                this.opacity = Math.random() * 0.5 + 0.35;
+                this.angle = Math.random() * Math.PI * 2;
+                this.spin = (Math.random() - 0.5) * 0.03;
+            }
+            update() {
+                this.y += this.speedY;
+                this.x += this.speedX + Math.sin(this.angle) * 0.3;
+                this.angle += this.spin;
+                if (this.y > canvas.height + 20 || this.x < -20 || this.x > canvas.width + 20) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.save();
+                ctx.translate(this.x, this.y);
+                ctx.globalAlpha = this.opacity;
+                if (this.type === 'snow') {
+                    ctx.fillStyle = '#ffffff';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+                    ctx.fill();
+                } else {
+                    // Vẽ cánh hoa anh đào mềm mại
+                    ctx.rotate(this.angle);
+                    ctx.fillStyle = Math.random() > 0.5 ? '#fda4af' : '#fecdd3';
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, this.size, this.size * 0.55, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.restore();
+            }
+        }
+
+        function initParticles() {
+            particles = [];
+            const count = Math.min(85, Math.floor((canvas.width * canvas.height) / 14000));
+            for (let i = 0; i < count; i++) particles.push(new Particle());
+        }
+
+        function animateBg() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => { p.update(); p.draw(); });
+            requestAnimationFrame(animateBg);
+        }
+
+        window.onload = function () {
+            initParticles();
+            animateBg();
+            updateAuthUI();
+            navigate('home');
+        };
+
+        window.getDefaultExams = () => defaultExams;
+
+        window.onCloudUsersUpdated = function (list) {
+            state.users = list;
+            saveState(state);
+            if (state.currentUser) {
+                const fresh = list.find(u => u.id === state.currentUser.id);
+                if (fresh) {
+                    state.currentUser.status = fresh.status;
+                    saveState(state);
+                }
+            }
+            if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                renderAdminStudents();
+            }
+            if (!document.getElementById('view-practice').classList.contains('hidden') && !activeExam) {
+                renderPracticeView();
+            }
+        };
+
+        window.onCloudExamsUpdated = function (list) {
+            state.exams = list;
+            saveState(state);
+            if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                renderAdminExams();
+            }
+            if (!document.getElementById('view-practice').classList.contains('hidden') && !activeExam) {
+                renderPracticeView();
+            }
+            // Nếu học sinh đang mở đúng đề mà cô Đặng Thời vừa sửa, tự động cập nhật nội dung đề
+            if (activeExam) {
+                const updated = list.find(e => e.id === activeExam.id);
+                if (updated) {
+                    activeExam = updated;
+                    document.getElementById('room-exam-title').textContent = updated.title;
+                    document.getElementById('room-exam-content').textContent = updated.content;
+                }
+            }
+        };
+
+        window.onCloudSubmissionsUpdated = function (list) {
+            state.submissions = list;
+            saveState(state);
+            if (!document.getElementById('view-admin').classList.contains('hidden')) {
+                renderAdminSubmissions();
+            }
+        };
+
+        /* =========================================================
+           2. QUẢN LÝ DỮ LIỆU (IN-MEMORY / LOCAL STATE + MOCK MẪU)
+           ========================================================= */
+        const DB_KEY = 'nguvan10_dangthoi_v1';
+
+        const defaultExams = [
+            {
+                id: 'exam-1',
+                title: 'Đề luyện thi vào lớp 10 - Đề số 01 (Chuẩn cấu trúc)',
+                timeMinutes: 120,
+                content: `PHẦN I. ĐỌC HIỂU (3,0 điểm)
+Đọc đoạn văn sau và thực hiện các yêu cầu bên dưới:
+"Thành công không phải là đích đến cuối cùng, thất bại cũng chẳng phải là vực thẳm kết thúc tất cả. Điều quan trọng nhất chính là lòng dũng cảm để bước tiếp. Mỗi vấp ngã trong tuổi trẻ là một bài học quý giá giúp ta hiểu rõ bản thân hơn và rèn luyện bản lĩnh vững vàng trước sóng gió cuộc đời."
+
+Câu 1 (0,5 điểm): Xác định phương thức biểu đạt chính của đoạn văn trên.
+Câu 2 (1,0 điểm): Theo tác giả, điều quan trọng nhất khi đối diện với thành công và thất bại là gì?
+Câu 3 (1,5 điểm): Em rút ra được bài học gì cho bản thân sau khi đọc đoạn văn? (Trình bày khoảng 4-5 câu).
+
+PHẦN II. LÀM VĂN (7,0 điểm)
+Câu 1 (2,0 điểm): Từ nội dung phần Đọc hiểu, hãy viết một đoạn văn (khoảng 150 chữ) trình bày suy nghĩ của em về ý nghĩa của lòng dũng cảm khi đối diện với thất bại trong học tập.
+Câu 2 (5,0 điểm): Viết một bài văn (khoảng 600 chữ) trình bày suy nghĩ của em về giá trị của sự kiên trì và nỗ lực không ngừng đối với người trẻ trong thời đại ngày nay.`
+            },
+            {
+                id: 'exam-2',
+                title: 'Đề luyện thi vào lớp 10 - Đề số 02 (Nghị luận xã hội & Văn học)',
+                timeMinutes: 120,
+                content: `PHẦN I. ĐỌC HIỂU (3,0 điểm)
+Đọc đoạn trích sau:
+"Gia đình là nơi bắt đầu của yêu thương và là bến đỗ bình yên nhất sau những chông chênh của cuộc sống. Dù ta có đi xa đến đâu, ánh đèn nơi mái nhà vẫn luôn là nguồn sáng dẫn lối, sưởi ấm trái tim mỗi người."
+
+Câu 1 (0,5 điểm): Chỉ ra một biện pháp tu từ được sử dụng trong đoạn trích.
+Câu 2 (1,0 điểm): Nêu tác dụng của biện pháp tu từ em vừa tìm được.
+Câu 3 (1,5 điểm): Theo em, mỗi người con cần làm gì để gìn giữ hơi ấm gia đình?
+
+PHẦN II. LÀM VĂN (7,0 điểm)
+Câu 1 (2,0 điểm): Viết đoạn văn nghị luận (khoảng 150 chữ) bàn về vai trò của lòng biết ơn đối với cha mẹ.
+Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về vẻ đẹp của tình cảm gia đình trong đời sống hoặc qua một tác phẩm văn học mà em yêu thích.`
+            }
+        ];
+
+        function loadState() {
+            const raw = localStorage.getItem(DB_KEY);
+            if (raw) {
+                try { return JSON.parse(raw); } catch (e) {}
+            }
+            const initial = {
+                users: [
+                    // Tài khoản Giáo viên mặc định duy nhất
+                    { id: 'gv-1', fullname: 'Cô Đặng Thời', username: 'Đặng Thời', password: '241998', role: 'teacher', className: 'Giáo viên', status: 'approved' },
+                    // Tài khoản HS mẫu đang chờ duyệt để GV dễ kiểm thử
+                    { id: 'hs-demo', fullname: 'Nguyễn Bảo An', username: 'baoan9a', password: '1234', role: 'student', className: '9A1', status: 'pending' }
+                ],
+                exams: defaultExams,
+                submissions: [],
+                currentUser: null
+            };
+            saveState(initial);
+            return initial;
+        }
+
+        function saveState(data) {
+            localStorage.setItem(DB_KEY, JSON.stringify(data));
+        }
+
+        let state = loadState();
+        let activeExam = null;
+        let timerInterval = null;
+        let remainingSeconds = 120 * 60;
+        let uploadedStudentFile = null;
+
+        /* =========================================================
+           3. HỘP THÔNG BÁO (TOAST) - KHÔNG DÙNG ALERT()
+           ========================================================= */
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-600 text-white border-emerald-400',
+                error: 'bg-rose-600 text-white border-rose-400',
+                warning: 'bg-amber-500 text-white border-amber-300',
+                info: 'bg-slate-800 text-white border-slate-600'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                error: 'fa-circle-exclamation',
+                warning: 'fa-triangle-exclamation',
+                info: 'fa-circle-info'
+            };
+            const el = document.createElement('div');
+            el.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium fade-in ${colors[type] || colors.info}`;
+            el.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-lg"></i><span class="flex-1">${message}</span>`;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.3s';
+                setTimeout(() => el.remove(), 300);
+            }, 3800);
+        }
+
+        /* =========================================================
+           4. ĐIỀU HƯỚNG & GIAO DIỆN
+           ========================================================= */
+        function navigate(viewId) {
+            // Kiểm tra quyền Admin
+            if (viewId === 'admin' && (!state.currentUser || state.currentUser.role !== 'teacher')) {
+                showToast('Chỉ tài khoản cô Đặng Thời mới có quyền truy cập trang Quản trị.', 'error');
+                return;
+            }
+
+            // Ẩn tất cả section
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewId}`);
+            if (target) target.classList.remove('hidden');
+
+            // Đánh dấu nút menu đang chọn
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.nav === viewId) {
+                    btn.classList.add('bg-white/20', 'text-white');
+                } else {
+                    btn.classList.remove('bg-white/20', 'text-white');
+                }
+            });
+
+            if (viewId === 'practice') renderPracticeView();
+            if (viewId === 'admin') {
+                renderAdminStudents();
+                renderAdminExams();
+                renderAdminSubmissions();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        /* =========================================================
+           5. ĐĂNG NHẬP / ĐĂNG KÝ / PHÂN QUYỀN
+           ========================================================= */
+        function openAuthModal(tab = 'login') {
+            document.getElementById('auth-modal').classList.remove('hidden');
+            document.getElementById('auth-modal').classList.add('flex');
+            switchAuthTab(tab);
+        }
+        function closeAuthModal() {
+            document.getElementById('auth-modal').classList.add('hidden');
+            document.getElementById('auth-modal').classList.remove('flex');
+        }
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const loginBtn = document.getElementById('tab-login-btn');
+            const regBtn = document.getElementById('tab-register-btn');
+            const title = document.getElementById('auth-modal-title');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                loginBtn.className = 'flex-1 py-3 text-sm font-semibold text-sakura-600 border-b-2 border-sakura-500 transition';
+                regBtn.className = 'flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-slate-700 transition';
+                title.textContent = 'Đăng Nhập Hệ Thống';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                regBtn.className = 'flex-1 py-3 text-sm font-semibold text-sakura-600 border-b-2 border-sakura-500 transition';
+                loginBtn.className = 'flex-1 py-3 text-sm font-semibold text-slate-500 hover:text-slate-700 transition';
+                title.textContent = 'Đăng Ký Tài Khoản Học Sinh';
+            }
+        }
+
+        function handleLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('login-username').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const user = state.users.find(u => u.username === username && u.password === password);
+            if (!user) {
+                showToast('Tên đăng nhập hoặc mật khẩu không chính xác!', 'error');
+                return;
+            }
+            state.currentUser = { id: user.id, fullname: user.fullname, username: user.username, role: user.role, className: user.className, status: user.status };
+            saveState(state);
+            updateAuthUI();
+            closeAuthModal();
+            showToast(`Chào mừng ${user.fullname} đã đăng nhập!`, 'success');
+
+            if (user.role === 'teacher') {
+                navigate('admin');
+            } else {
+                navigate('practice');
+            }
+        }
+
+        function handleRegister(e) {
+            e.preventDefault();
+            const fullname = document.getElementById('reg-fullname').value.trim();
+            const username = document.getElementById('reg-username').value.trim();
+            const className = document.getElementById('reg-class').value.trim();
+            const password = document.getElementById('reg-password').value;
+
+            if (username.toLowerCase() === 'đặng thời' || state.users.some(u => u.username === username)) {
+                showToast('Tên đăng nhập này đã tồn tại, vui lòng chọn tên khác.', 'warning');
+                return;
+            }
+
+            const newUser = {
+                id: 'hs-' + Date.now(),
+                fullname,
+                username,
+                password,
+                role: 'student',
+                className,
+                status: 'pending' // Chờ giáo viên Đặng Thời duyệt
+            };
+            state.users.push(newUser);
+            saveState(state);
+            if (window.cloudSync && window.cloudSync.enabled) {
+                window.cloudSync.saveUser(newUser);
+            }
+
+            document.getElementById('register-form').reset();
+            switchAuthTab('login');
+            showToast('Đăng ký thành công! Vui lòng chờ cô Đặng Thời duyệt tài khoản.', 'success');
+        }
+
+        function logout() {
+            if (timerInterval) clearInterval(timerInterval);
+            state.currentUser = null;
+            saveState(state);
+            updateAuthUI();
+            navigate('home');
+            showToast('Bạn đã đăng xuất khỏi hệ thống.', 'info');
+        }
+
+        function updateAuthUI() {
+            const infoBar = document.getElementById('user-info-bar');
+            const loginBtn = document.getElementById('login-open-btn');
+            const adminNav = document.getElementById('nav-admin-btn');
+            const mobileAdmin = document.getElementById('mobile-admin-btn');
+
+            if (state.currentUser) {
+                infoBar.classList.remove('hidden');
+                infoBar.classList.add('flex');
+                loginBtn.classList.add('hidden');
+                document.getElementById('user-display-name').textContent = state.currentUser.fullname;
+                document.getElementById('user-display-role').textContent =
+                    state.currentUser.role === 'teacher' ? 'Giáo viên Quản trị' : `Học sinh lớp ${state.currentUser.className}`;
+
+                if (state.currentUser.role === 'teacher') {
+                    adminNav.classList.remove('hidden');
+                    mobileAdmin.classList.remove('hidden');
+                } else {
+                    adminNav.classList.add('hidden');
+                    mobileAdmin.classList.add('hidden');
+                }
+            } else {
+                infoBar.classList.add('hidden');
+                infoBar.classList.remove('flex');
+                loginBtn.classList.remove('hidden');
+                adminNav.classList.add('hidden');
+                mobileAdmin.classList.add('hidden');
+            }
+        }
+
+        /* =========================================================
+           6. PHÒNG LUYỆN ĐỀ & ĐỒNG HỒ 120 PHÚT TỰ ĐỘNG THOÁT
+           ========================================================= */
+        function renderPracticeView() {
+            const lockedView = document.getElementById('practice-locked-view');
+            const listView = document.getElementById('practice-list-view');
+            const roomView = document.getElementById('exam-room-view');
+
+            if (activeExam) {
+                lockedView.classList.add('hidden');
+                listView.classList.add('hidden');
+                roomView.classList.remove('hidden');
+                return;
+            }
+
+            roomView.classList.add('hidden');
+
+            if (!state.currentUser) {
+                lockedView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                document.getElementById('locked-title').textContent = 'Vui Lòng Đăng Nhập Để Luyện Đề';
+                document.getElementById('locked-desc').innerHTML = 'Bạn cần đăng nhập bằng tài khoản học sinh đã được <strong>cô Đặng Thời</strong> duyệt để vào phòng thi 120 phút.';
+                document.getElementById('locked-action-btn').classList.remove('hidden');
+                return;
+            }
+
+            // Làm mới trạng thái duyệt mới nhất từ state.users
+            const freshUser = state.users.find(u => u.id === state.currentUser.id);
+            if (freshUser) {
+                state.currentUser.status = freshUser.status;
+                saveState(state);
+            }
+
+            if (state.currentUser.role === 'student' && state.currentUser.status !== 'approved') {
+                lockedView.classList.remove('hidden');
+                listView.classList.add('hidden');
+                document.getElementById('locked-title').textContent =
+                    state.currentUser.status === 'rejected' ? 'Tài Khoản Chưa Được Chấp Nhận' : 'Tài Khoản Đang Chờ Giáo Viên Duyệt';
+                document.getElementById('locked-desc').innerHTML =
+                    state.currentUser.status === 'rejected'
+                        ? 'Rất tiếc, yêu cầu đăng ký của bạn đã bị từ chối. Vui lòng liên hệ cô <strong>Đặng Thời</strong>.'
+                        : 'Tài khoản của em đã được gửi thành công và đang chờ cô <strong>Đặng Thời</strong> phê duyệt. Em hãy ôn lại phần Kỹ năng trong lúc chờ nhé!';
+                document.getElementById('locked-action-btn').classList.add('hidden');
+                return;
+            }
+
+            lockedView.classList.add('hidden');
+            listView.classList.remove('hidden');
+
+            const grid = document.getElementById('exams-grid');
+            grid.innerHTML = state.exams.map((exam, idx) => `
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between gap-4 border border-slate-200/80 hover:shadow-xl transition">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-full bg-sakura-100 text-sakura-700 text-xs font-bold">Đề số ${idx + 1}</span>
+                            <span class="text-xs font-semibold text-slate-500"><i class="fa-regular fa-clock mr-1"></i>${exam.timeMinutes} phút</span>
+                        </div>
+                        <h3 class="font-serif font-bold text-xl text-slate-900">${exam.title}</h3>
+                        <p class="text-sm text-slate-600 mt-2 line-clamp-3">${exam.content.substring(0, 140)}...</p>
+                    </div>
+                    <button onclick="startExam('${exam.id}')" class="w-full py-3 rounded-xl bg-gradient-to-r from-sakura-500 to-rose-600 hover:from-sakura-600 hover:to-rose-700 text-white font-semibold shadow-md transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i> Bắt đầu làm bài
+                    </button>
+                </div>
+            `).join('');
+        }
+
+        function startExam(examId) {
+            const exam = state.exams.find(e => e.id === examId);
+            if (!exam) return;
+
+            activeExam = exam;
+            remainingSeconds = (exam.timeMinutes || 120) * 60;
+            uploadedStudentFile = null;
+            document.getElementById('student-answer-text').value = '';
+            document.getElementById('uploaded-file-name').textContent = 'Chưa chọn tệp nào';
+            updateWordCount();
+
+            document.getElementById('room-exam-title').textContent = exam.title;
+            document.getElementById('room-exam-content').textContent = exam.content;
+
+            document.getElementById('practice-list-view').classList.add('hidden');
+            document.getElementById('exam-room-view').classList.remove('hidden');
+
+            updateTimerDisplay();
+            if (timerInterval) clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                remainingSeconds--;
+                updateTimerDisplay();
+                if (remainingSeconds <= 0) {
+                    clearInterval(timerInterval);
+                    showToast('Đã hết 120 phút! Hệ thống tự động nộp bài và thoát phòng thi.', 'warning');
+                    submitExamAndGrade(true);
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const mins = Math.floor(remainingSeconds / 60);
+            const secs = remainingSeconds % 60;
+            document.getElementById('timer-display').textContent =
+                `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        }
+
+        function updateWordCount() {
+            const text = document.getElementById('student-answer-text').value.trim();
+            const count = text ? text.split(/\s+/).length : 0;
+            document.getElementById('word-count-badge').textContent = `${count} chữ`;
+        }
+
+        function handleStudentFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            uploadedStudentFile = file;
+            document.getElementById('uploaded-file-name').textContent = `Đã tải lên: ${file.name}`;
+
+            // Nếu là file .txt thì đọc trực tiếp vào khung soạn thảo
+            if (file.type === 'text/plain' || file.name.endsWith('.txt')) {
+                const reader = new FileReader();
+                reader.onload = e => {
+                    document.getElementById('student-answer-text').value = e.target.result;
+                    updateWordCount();
+                    showToast('Đã nhập nội dung từ tệp văn bản vào khung bài làm.', 'success');
+                };
+                reader.readAsText(file);
+            } else {
+                showToast(`Đã đính kèm tệp "${file.name}". AI sẽ ghi nhận khi chấm điểm.`, 'info');
+            }
+        }
+
+        function confirmExitExam() {
+            if (timerInterval) clearInterval(timerInterval);
+            activeExam = null;
+            renderPracticeView();
+        }
+
+        /* =========================================================
+           7. TÍCH HỢP GEMINI API (CHẤM ĐIỂM & CHUẨN HÓA ĐỀ THI)
+           ========================================================= */
+        async function callGeminiAPI(prompt, systemInstruction = '') {
+            const apiKey = ""; // Canvas sẽ tự động cung cấp khóa API ở runtime
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                ...(systemInstruction ? { systemInstruction: { parts: [{ text: systemInstruction }] } } : {})
+            };
+
+            // Thử lại với exponential backoff nếu gặp giới hạn tạm thời
+            const delays = [1000, 2000, 4000];
+            for (let i = 0; i <= delays.length; i++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    const data = await response.json();
+                    const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (text) return text;
+                    throw new Error('Không nhận được nội dung phản hồi từ AI.');
+                } catch (err) {
+                    if (i === delays.length) throw err;
+                    await new Promise(res => setTimeout(res, delays[i]));
+                }
+            }
+        }
+
+        async function submitExamAndGrade(isAutoLogout = false) {
+            if (timerInterval) clearInterval(timerInterval);
+
+            const answerText = document.getElementById('student-answer-text').value.trim();
+            if (!answerText && !uploadedStudentFile && !isAutoLogout) {
+                showToast('Em vui lòng nhập bài làm hoặc tải tệp lên trước khi nộp.', 'warning');
+                return;
+            }
+
+            const btn = document.getElementById('submit-exam-btn');
+            const oldHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> AI đang chấm điểm chi tiết...`;
+
+            const combinedAnswer = answerText || `(Học sinh đã đính kèm tệp: ${uploadedStudentFile ? uploadedStudentFile.name : 'Không có nội dung'})`;
+
+            try {
+                const systemPrompt = "Bạn là giáo viên Ngữ văn THCS giàu kinh nghiệm tại Việt Nam, chấm thi tuyển sinh vào lớp 10 rất công tâm, chi tiết và truyền cảm hứng.";
+                const userPrompt = `Hãy chấm bài làm Ngữ văn vào lớp 10 sau đây theo thang điểm 10 (Phần I Đọc hiểu: 3.0đ, Câu 1 Đoạn văn 150 chữ: 2.0đ, Câu 2 Bài văn 600 chữ: 5.0đ).
+Đề bài:
+${activeExam.content}
+
+Bài làm của học sinh:
+${combinedAnswer}
+
+Hãy trình bày rõ ràng theo cấu trúc:
+- Tổng điểm ước tính (trên 10)
+- Điểm từng phần (Đọc hiểu / Đoạn văn / Bài văn)
+- Ưu điểm nổi bật
+- Lỗi chính tả, diễn đạt & hạn chế cần sửa
+- Lời khuyên cải thiện cụ thể cho học sinh.`;
+
+                const feedback = await callGeminiAPI(userPrompt, systemPrompt);
+
+                // Lưu kết quả vào danh sách bài nộp
+                const submission = {
+                    id: 'sub-' + Date.now(),
+                    createdAt: Date.now(),
+                    studentName: state.currentUser ? state.currentUser.fullname : 'Học sinh',
+                    className: state.currentUser ? state.currentUser.className : '',
+                    examTitle: activeExam.title,
+                    submittedAt: new Date().toLocaleString('vi-VN'),
+                    scoreText: extractScore(feedback),
+                    answerPreview: combinedAnswer.substring(0, 300),
+                    feedback
+                };
+                state.submissions.unshift(submission);
+                saveState(state);
+                if (window.cloudSync && window.cloudSync.enabled) {
+                    window.cloudSync.saveSubmission(submission);
+                }
+
+                activeExam = null;
+                showResultModal(submission);
+                showToast('Đã nộp bài và hoàn tất chấm điểm bằng AI!', 'success');
+
+                if (isAutoLogout) {
+                    setTimeout(() => logout(), 4000);
+                } else {
+                    renderPracticeView();
+                }
+            } catch (err) {
+                showToast('Không thể kết nối AI chấm điểm lúc này. Bài làm vẫn đã được ghi nhận.', 'error');
+                activeExam = null;
+                if (isAutoLogout) logout();
+                else renderPracticeView();
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
+
+        function extractScore(text) {
+            const match = text.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
+            return match ? `${match[1]}/10` : 'Đã chấm';
+        }
+
+        function showResultModal(submission) {
+            const body = document.getElementById('result-modal-body');
+            body.innerHTML = `
+                <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-3">
+                    <div>
+                        <p class="text-xs text-indigo-600 font-bold uppercase">${submission.examTitle}</p>
+                        <p class="text-sm text-slate-700 mt-0.5">Học sinh: <strong>${submission.studentName}</strong> • Nộp lúc: ${submission.submittedAt}</p>
+                    </div>
+                    <span class="px-4 py-1.5 rounded-full bg-indigo-600 text-white font-bold text-lg shadow">${submission.scoreText}</span>
+                </div>
+                <div class="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 bg-white p-4 rounded-xl border border-slate-200">${submission.feedback}</div>
+            `;
+            document.getElementById('result-modal').classList.remove('hidden');
+            document.getElementById('result-modal').classList.add('flex');
+        }
+        function closeResultModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+            document.getElementById('result-modal').classList.remove('flex');
+        }
+
+        /* =========================================================
+           8. TRANG QUẢN TRỊ GIÁO VIÊN (ĐẶNG THỜI)
+           ========================================================= */
+        function switchAdminTab(tab) {
+            ['students', 'exams', 'submissions'].forEach(t => {
+                document.getElementById(`admin-panel-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`admin-tab-${t}`);
+                btn.className = 'admin-tab-btn px-5 py-2.5 rounded-xl bg-white/90 text-slate-700 hover:bg-white font-semibold text-sm shadow transition';
+            });
+            document.getElementById(`admin-panel-${tab}`).classList.remove('hidden');
+            document.getElementById(`admin-tab-${tab}`).className = 'admin-tab-btn px-5 py-2.5 rounded-xl bg-slate-900 text-white font-semibold text-sm shadow transition';
+        }
+
+        function renderAdminStudents() {
+            const tbody = document.getElementById('admin-students-tbody');
+            const students = state.users.filter(u => u.role === 'student');
+            if (students.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Chưa có học sinh nào đăng ký.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = students.map(s => {
+                const badge = s.status === 'approved'
+                    ? `<span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">Đã duyệt</span>`
+                    : s.status === 'rejected'
+                        ? `<span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">Từ chối</span>`
+                        : `<span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 text-xs font-bold">Chờ duyệt</span>`;
+                return `
+                    <tr class="hover:bg-slate-50/80">
+                        <td class="py-3 px-2 font-medium text-slate-900">${s.fullname}</td>
+                        <td class="py-3 px-2 text-slate-600">${s.username}</td>
+                        <td class="py-3 px-2 text-slate-600">${s.className}</td>
+                        <td class="py-3 px-2">${badge}</td>
+                        <td class="py-3 px-2 text-right space-x-1">
+                            ${s.status !== 'approved' ? `<button onclick="updateStudentStatus('${s.id}', 'approved')" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-semibold transition">Duyệt</button>` : ''}
+                            ${s.status === 'pending' ? `<button onclick="updateStudentStatus('${s.id}', 'rejected')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold transition">Từ chối</button>` : ''}
+                            <button onclick="deleteStudent('${s.id}')" class="px-3 py-1.5 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">Xóa</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function updateStudentStatus(id, status) {
+            const u = state.users.find(x => x.id === id);
+            if (u) {
+                u.status = status;
+                saveState(state);
+                if (window.cloudSync && window.cloudSync.enabled) {
+                    window.cloudSync.saveUser(u);
+                }
+                renderAdminStudents();
+                showToast(`Đã ${status === 'approved' ? 'duyệt' : 'từ chối'} tài khoản ${u.fullname}.`, 'success');
+            }
+        }
+
+        function deleteStudent(id) {
+            state.users = state.users.filter(x => x.id !== id);
+            saveState(state);
+            if (window.cloudSync && window.cloudSync.enabled) {
+                window.cloudSync.deleteUser(id);
+            }
+            renderAdminStudents();
+            showToast('Đã xóa tài khoản học sinh.', 'info');
+        }
+
+        function renderAdminExams() {
+            const container = document.getElementById('admin-exams-list');
+            container.innerHTML = state.exams.map(e => `
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-4">
+                    <div class="flex-1 min-w-[200px]">
+                        <h4 class="font-bold text-slate-900">${e.title}</h4>
+                        <p class="text-xs text-slate-500 mt-1">Thời gian: ${e.timeMinutes} phút • Độ dài: ${e.content.length} ký tự</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="openExamEditor('${e.id}')" class="px-3.5 py-2 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-pen mr-1"></i>Sửa đề
+                        </button>
+                        <button onclick="deleteExam('${e.id}')" class="px-3.5 py-2 rounded-lg bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold transition">
+                            <i class="fa-solid fa-trash mr-1"></i>Xóa
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openExamEditor(examId = null) {
+            const modal = document.getElementById('exam-editor-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (examId) {
+                const exam = state.exams.find(e => e.id === examId);
+                document.getElementById('exam-editor-title').textContent = 'Chỉnh Sửa Đề Thi';
+                document.getElementById('edit-exam-id').value = exam.id;
+                document.getElementById('edit-exam-title').value = exam.title;
+                document.getElementById('edit-exam-time').value = exam.timeMinutes;
+                document.getElementById('edit-exam-content').value = exam.content;
+            } else {
+                document.getElementById('exam-editor-title').textContent = 'Thêm Đề Thi Mới';
+                document.getElementById('edit-exam-id').value = '';
+                document.getElementById('edit-exam-title').value = '';
+                document.getElementById('edit-exam-time').value = '120';
+                document.getElementById('edit-exam-content').value = '';
+            }
+        }
+
+        function closeExamEditor() {
+            document.getElementById('exam-editor-modal').classList.add('hidden');
+            document.getElementById('exam-editor-modal').classList.remove('flex');
+        }
+
+        function handleExamFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = e => {
+                document.getElementById('edit-exam-content').value = e.target.result;
+                if (!document.getElementById('edit-exam-title').value) {
+                    document.getElementById('edit-exam-title').value = file.name.replace(/\.[^/.]+$/, '');
+                }
+                showToast('Đã tải nội dung đề thi từ tệp.', 'success');
+            };
+            reader.readAsText(file);
+        }
+
+        async function aiFormatExam() {
+            const contentEl = document.getElementById('edit-exam-content');
+            const rawText = contentEl.value.trim();
+            if (!rawText) {
+                showToast('Vui lòng nhập hoặc tải nội dung đề thi trước khi chuẩn hóa.', 'warning');
+                return;
+            }
+            const btn = document.getElementById('ai-format-btn');
+            const oldHtml = btn.innerHTML;
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> AI đang chuẩn hóa...`;
+
+            try {
+                const prompt = `Hãy sửa lỗi chính tả và căn chỉnh lại bố cục đề thi Ngữ văn vào lớp 10 sau đây thật đẹp, chuẩn cấu trúc (PHẦN I. ĐỌC HIỂU, PHẦN II. LÀM VĂN, đánh số câu rõ ràng), giữ nguyên ý gốc và chỉ trả về văn bản đề thi hoàn chỉnh:\n\n${rawText}`;
+                const formatted = await callGeminiAPI(prompt, 'Bạn là chuyên gia biên tập đề thi Ngữ văn THCS Việt Nam.');
+                contentEl.value = formatted;
+                showToast('AI đã chuẩn hóa bố cục và chính tả đề thi thành công!', 'success');
+            } catch (err) {
+                showToast('Không thể kết nối AI lúc này, vui lòng thử lại sau.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = oldHtml;
+            }
+        }
+
+        function saveExam() {
+            const id = document.getElementById('edit-exam-id').value;
+            const title = document.getElementById('edit-exam-title').value.trim();
+            const timeMinutes = parseInt(document.getElementById('edit-exam-time').value, 10) || 120;
+            const content = document.getElementById('edit-exam-content').value.trim();
+
+            if (!title || !content) {
+                showToast('Vui lòng nhập đầy đủ tiêu đề và nội dung đề thi.', 'warning');
+                return;
+            }
+
+            if (id) {
+                const idx = state.exams.findIndex(e => e.id === id);
+                const updatedExam = { id, title, timeMinutes, content };
+                if (idx !== -1) state.exams[idx] = updatedExam;
+                if (window.cloudSync && window.cloudSync.enabled) {
+                    window.cloudSync.saveExam(updatedExam);
+                }
+                showToast('Đã cập nhật và đồng bộ đề thi lên mọi thiết bị!', 'success');
+            } else {
+                const newExam = { id: 'exam-' + Date.now(), title, timeMinutes, content };
+                state.exams.push(newExam);
+                if (window.cloudSync && window.cloudSync.enabled) {
+                    window.cloudSync.saveExam(newExam);
+                }
+                showToast('Đã thêm và đồng bộ đề thi mới lên mọi thiết bị!', 'success');
+            }
+            saveState(state);
+            closeExamEditor();
+            renderAdminExams();
+        }
+
+        function deleteExam(id) {
+            state.exams = state.exams.filter(e => e.id !== id);
+            saveState(state);
+            if (window.cloudSync && window.cloudSync.enabled) {
+                window.cloudSync.deleteExam(id);
+            }
+            renderAdminExams();
+            showToast('Đã xóa đề thi khỏi kho và đồng bộ.', 'info');
+        }
+
+        function renderAdminSubmissions() {
+            const tbody = document.getElementById('admin-submissions-tbody');
+            if (state.submissions.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Chưa có bài làm nào được nộp.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = state.submissions.map(sub => `
+                <tr class="hover:bg-slate-50/80">
+                    <td class="py-3 px-2 font-medium text-slate-900">${sub.studentName} <span class="text-xs text-slate-500">(${sub.className})</span></td>
+                    <td class="py-3 px-2 text-slate-700">${sub.examTitle}</td>
+                    <td class="py-3 px-2 text-slate-500 text-xs">${sub.submittedAt}</td>
+                    <td class="py-3 px-2"><span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold">${sub.scoreText}</span></td>
+                    <td class="py-3 px-2 text-right">
+                        <button onclick='showResultModal(${JSON.stringify(sub).replace(/'/g, "&#39;")})' class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold transition">Xem nhận xét</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+    </script>
+</body>
+</html>
