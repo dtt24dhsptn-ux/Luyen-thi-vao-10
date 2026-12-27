@@ -1255,7 +1255,7 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
 
             document.getElementById('register-form').reset();
             switchAuthTab('login');
-            showToast('Đăng ký thành công! Vui lòng chờ cô Đặng Thời duyệt tài khoản.', 'success');
+            showToast('Đăng ký thành công! Vui lòng chờ cô Đặng Thời xinh đẹp duyệt tài khoản.', 'success');
         }
 
         function logout() {
@@ -1425,7 +1425,7 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
                 };
                 reader.readAsText(file);
             } else {
-                showToast(`Đã đính kèm tệp "${file.name}". AI sẽ ghi nhận khi chấm điểm.`, 'info');
+         showToast(`Đã đính kèm tệp "${file.name}". Bài làm sẽ được Cô Đặng Thời xem và chấm điểm.`, 'info');
             }
         }
 
@@ -1485,7 +1485,7 @@ Câu 2 (5,0 điểm): Viết bài văn (khoảng 600 chữ) cảm nhận về v�
 
             try {
                 const systemPrompt = "Bạn là giáo viên Ngữ văn THCS giàu kinh nghiệm tại Việt Nam, chấm thi tuyển sinh vào lớp 10 rất công tâm, chi tiết và truyền cảm hứng.";
-                const userPrompt = `Hãy chấm bài làm Ngữ văn vào lớp 10 sau đây theo thang điểm 10 (Phần I Đọc hiểu: 3.0đ, Câu 1 Đoạn văn 150 chữ: 2.0đ, Câu 2 Bài văn 600 chữ: 5.0đ).
+                const userPrompt = `Hãy chấm bài làm Ngữ văn vào lớp 10 sau đây theo thang điểm 10 (Phần I Đọc hiểu: 4.0đ, Câu 1 Đoạn văn 150 chữ: 2.0đ, Câu 2 Bài văn 600 chữ: 4.0đ).
 Đề bài:
 ${activeExam.content}
 
@@ -1520,7 +1520,7 @@ Hãy trình bày rõ ràng theo cấu trúc:
 
                 activeExam = null;
                 showResultModal(submission);
-                showToast('Đã nộp bài và hoàn tất chấm điểm bằng AI!', 'success');
+                showToast('Đã nộp bài thành công! Bài đang chờ Cô Đặng Thời chấm điểm.', 'success');
 
                 if (isAutoLogout) {
                     setTimeout(() => logout(), 4000);
@@ -1528,7 +1528,7 @@ Hãy trình bày rõ ràng theo cấu trúc:
                     renderPracticeView();
                 }
             } catch (err) {
-                showToast('Không thể kết nối AI chấm điểm lúc này. Bài làm vẫn đã được ghi nhận.', 'error');
+                showToast('Đã ghi nhận bài làm. Vui lòng chờ Cô Đặng Thời chấm điểm và nhận xét.', '');
                 activeExam = null;
                 if (isAutoLogout) logout();
                 else renderPracticeView();
