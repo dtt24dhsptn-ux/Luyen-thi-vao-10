@@ -1553,17 +1553,22 @@ Hãy trình bày rõ ràng theo cấu trúc:
                     </div>
                     <span class="px-4 py-1.5 rounded-full bg-indigo-600 text-white font-bold text-lg shadow">${submission.scoreText}</span>
                 </div>
-                body.innerHTML = `
-  <div class="bg-indigo-50 ...">...</div>
-  <div class="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 bg-white p-4 rounded-xl border ...">
-    ${submission.answerText || submission.answerPreview || ''}
-  </div>
-`;
-const isTeacher = state.currentUser && state.currentUser.role === 'admin';
-if (isTeacher) {
+                    body.innerHTML = `
+    <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4 flex flex-wrap justify-between items-center gap-2">
+      <div>
+        <p class="text-xs text-indigo-600 font-bold uppercase">${submission.examTitle || ''}</p>
+        <p class="text-sm text-slate-700 mt-0.5">Học sinh: <strong>${submission.studentName || ''}</strong> • Nộp lúc: ${submission.submittedAt || ''}</p>
+      </div>
+      <span class="px-4 py-1.5 rounded-full bg-indigo-600 text-white font-bold text-lg shadow">${submission.scoreText || 'Chờ chấm'}</span>
+    </div>
+    <div class="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 bg-white p-4 rounded-xl border border-slate-200 mt-3">${submission.answerText || submission.answerPreview || ''}</div>
+  `;
+
+  const isTeacher = state.currentUser && state.currentUser.role === 'admin';
+  if (isTeacher) {
   body.innerHTML += `
     <div class="mt-4 pt-4 border-t border-slate-200 space-y-3">
-      <div class="text-sm font-bold text-slate-800">Chấm điểm &(Chấm điểm & nhận xét của Cô Đặng Thời).; nhận xét của Cô Đặng Thời</div>
+      <div class="text-sm font-bold text-slate-800">Chấm điểm &amp; nhận xét của Cô Đặng Thời</div>
       <div>
         <label class="block text-xs font-semibold text-slate-600 mb-1">Điểm (ví dụ: 8.5/10 hoặc 8.5)</label>
         <input id="grade-score-input" type="text" value="${submission.scoreText || ''}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
