@@ -695,7 +695,7 @@
 
             <!-- Panel: Bài làm & Điểm số -->
             <div id="admin-panel-submissions" class="glass-card rounded-2xl p-6 hidden overflow-x-auto">
-                <h3 class="font-bold text-lg text-slate-900 mb-4">Lịch Sử Bài Làm & Chấm Điểm AI</h3>
+                <h3 class="font-bold text-lg text-slate-900 mb-4">Lịch Sử Bài Làm &amp; Chấm Điểm (Cô Đặng Thời)</h3>
                 <table class="w-full text-left text-sm min-w-[650px]">
                     <thead>
                         <tr class="border-b border-slate-200 text-slate-500">
@@ -1553,8 +1553,31 @@ Hãy trình bày rõ ràng theo cấu trúc:
                     </div>
                     <span class="px-4 py-1.5 rounded-full bg-indigo-600 text-white font-bold text-lg shadow">${submission.scoreText}</span>
                 </div>
-                <div class="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 bg-white p-4 rounded-xl border border-slate-200">${submission.feedback}</div>
-            `;
+                body.innerHTML = `
+  <div class="bg-indigo-50 ...">...</div>
+  <div class="whitespace-pre-wrap text-sm leading-relaxed text-slate-800 bg-white p-4 rounded-xl border ...">
+    ${submission.answerText || submission.answerPreview || ''}
+  </div>
+`;
+const isTeacher = state.currentUser && state.currentUser.role === 'admin';
+if (isTeacher) {
+  body.innerHTML += `
+    <div class="mt-4 pt-4 border-t border-slate-200 space-y-3">
+      <div class="text-sm font-bold text-slate-800">Chấm điểm &(Chấm điểm & nhận xét của Cô Đặng Thời).; nhận xét của Cô Đặng Thời</div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Điểm (ví dụ: 8.5/10 hoặc 8.5)</label>
+        <input id="grade-score-input" type="text" value="${submission.scoreText || ''}" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-slate-600 mb-1">Nhận xét</label>
+        <textarea id="grade-feedback-input" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">${submission.feedback || ''}</textarea>
+      </div>
+      <button type="button" onclick="saveTeacherGrade('${submission.id}')" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+        Lưu chấm điểm
+      </button>
+    </div>
+`;
+}
             document.getElementById('result-modal').classList.remove('hidden');
             document.getElementById('result-modal').classList.add('flex');
         }
@@ -1562,7 +1585,28 @@ Hãy trình bày rõ ràng theo cấu trúc:
             document.getElementById('result-modal').classList.add('hidden');
             document.getElementById('result-modal').classList.remove('flex');
         }
+async function saveTeacherGrade(subId) {
+  const scoreText = document.getElementById('grade-score-input')?.value.trim() || 'Chờ chấm';
+  const feedback = document.getElementById('grade-feedback-input')?.value.trim() || '';
+  const item = state.submissions.find(s => String(s.id) === String(subId));
+  if (!item) return;
 
+  item.scoreText = scoreText;
+  item.feedback = feedback;
+  item.gradedBy = 'Cô Đặng Thời';
+  item.gradedAt = new Date().toLocaleString('vi-VN');
+
+  saveState(state);
+  if (window.cloudSync?.saveSubmission) {
+    await window.cloudSync.saveSubmission(item);
+  }
+  if (typeof showToast === 'function') {
+    showToast('Đã lưu điểm và nhận xét lên hệ thống.', 'success');
+  }
+  if (typeof renderAdminSubmissions === 'function') {
+    renderAdminSubmissions();
+  }
+}
         /* =========================================================
            8. TRANG QUẢN TRỊ GIÁO VIÊN (ĐẶNG THỜI)
            ========================================================= */
