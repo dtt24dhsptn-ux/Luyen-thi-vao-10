@@ -1499,7 +1499,7 @@ Hãy trình bày rõ ràng theo cấu trúc:
 - Lỗi chính tả, diễn đạt & hạn chế cần sửa
 - Lời khuyên cải thiện cụ thể cho học sinh.`;
 
-                const feedback = await callGeminiAPI(userPrompt, systemPrompt);
+                const feedback = 'Chờ Cô Đặng Thời chấm điểm và nhận xét.';
 
                 const submission = {
                     id: 'sub-' + Date.now(),
@@ -1508,7 +1508,7 @@ Hãy trình bày rõ ràng theo cấu trúc:
                     className: state.currentUser ? state.currentUser.className : '',
                     examTitle: activeExam.title,
                     submittedAt: new Date().toLocaleString('vi-VN'),
-                    scoreText: extractScore(feedback),
+                    scoreText: 'Chờ chấm',
                     answerPreview: combinedAnswer.substring(0, 300),
                     feedback
                 };
