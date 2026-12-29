@@ -1961,8 +1961,10 @@ function ensureStudentHistoryBox() {
   return document.getElementById('student-history-list');
 }
 function renderStudentSubmissionHistory() {
- const role = String(state.currentUser?.role || '').toLowerCase();
-if (!container || !state.currentUser || ['teacher', 'admin', 'gv'].includes(role)) return;
+  const role = String(state.currentUser?.role || '').toLowerCase();
+  const isStudent = !!state.currentUser && !['teacher', 'admin', 'gv'].includes(role);
+  const container = ensureStudentHistoryBox();
+  if (!container || !isStudent) return;
 
   const list = getStudentSubmissions();
   if (!list.length) {
@@ -1999,7 +2001,6 @@ if (!container || !state.currentUser || ['teacher', 'admin', 'gv'].includes(role
     `;
   }).join('');
 }
-
 function showResultModalById(submissionId) {
   const sub = (state.submissions || []).find((s) => String(s.id) === String(submissionId));
   if (sub && typeof showResultModal === 'function') {
