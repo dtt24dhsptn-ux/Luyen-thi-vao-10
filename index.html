@@ -264,11 +264,11 @@
         </div>
     </div>
 
-    <!-- Modal Xem Chi Tiết Kết Quả Chấm Điểm AI -->
+    <!-- Modal Xem Chi Tiết Kết Quả Chấm Điểm -->
     <div id="result-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/75 backdrop-blur-sm p-4">
         <div class="glass-card rounded-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden shadow-2xl fade-in">
             <div class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white p-4 flex justify-between items-center">
-                <h3 class="font-serif text-lg font-bold"><i class="fa-solid fa-award mr-2 text-amber-300"></i>Kết Quả Chấm Điểm Chi Tiết (AI)</h3>
+                <h3 class="font-serif text-lg font-bold"><i class="fa-solid fa-award mr-2 text-amber-300"></i>Kết Quả Chấm Điểm Chi Tiết </h3>
                 <button type="button" onclick="closeResultModal()" class="text-white/80 hover:text-white p-1.5 rounded-lg hover:bg-white/10">
                     <i class="fa-solid fa-xmark text-xl"></i>
                 </button>
@@ -702,7 +702,7 @@
                             <th class="py-3 px-2">Học sinh</th>
                             <th class="py-3 px-2">Đề thi</th>
                             <th class="py-3 px-2">Thời gian nộp</th>
-                            <th class="py-3 px-2">Điểm AI</th>
+                            <th class="py-3 px-2">Điểm chấm</th>
                             <th class="py-3 px-2 text-right">Chi tiết</th>
                         </tr>
                     </thead>
@@ -1915,6 +1915,97 @@ async function saveTeacherGrade(subId) {
                 </tr>
             `).join('');
         }
+        function getStudentSubmissions(user = state.currentUser) {
+  if (!user) return [];
+  const norm = (v) => String(v || '').trim().toLowerCase();
+  const uFull = norm(user.fullname);
+  const uName = norm(user.username);
+  const uId = String(user.id || '').trim();
+
+  return (state.submissions || [])
+    .filter((s) => {
+      const byStudentName = uFull && norm(s.studentName) === uFull;
+      const byUserName = uName && norm(s.userName || s.username) === uName;
+      const byId = uId && String(s.userId || s.studentId || '').trim() === uId;
+      return byStudentName || byUserName || byId;
+    })
+    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+}
+
+function ensureStudentHistoryBox() {
+  let wrap = document.getElementById('student-history-section');
+  const isStudent = state.currentUser && state.currentUser.role === 'student';
+
+  if (!wrap) {
+    const anchor = document.getElementById('admin-panel-submissions')?.parentElement || document.querySelector('main');
+    if (!anchor) return null;
+    wrap = document.createElement('section');
+    wrap.id = 'student-history-section';
+    wrap.className = 'glass-card rounded-2xl p-6 mt-6';
+    wrap.innerHTML = '<h3 class="font-bold text-lg text-slate-900 mb-3">Lịch Sử Bài Làm Của Tôi</h3><div id="student-history-list" class="space-y-3"></div>';
+    anchor.appendChild(wrap);
+  }
+
+  wrap.classList.toggle('hidden', !isStudent);
+  return document.getElementById('student-history-list');
+}
+
+function renderStudentSubmissionHistory() {
+  const container = ensureStudentHistoryBox();
+  if (!container || !state.currentUser || state.currentUser.role !== 'student') return;
+
+  const list = getStudentSubmissions();
+  if (!list.length) {
+    container.innerHTML = `
+      <div class="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm text-slate-500">
+        Chưa có bài thi nào được ghi nhận cho tài khoản này.
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = list.map((sub) => {
+    const hasScore = sub.scoreText !== undefined && sub.scoreText !== null && String(sub.scoreText).trim() !== '';
+    const badgeText = hasScore ? `Điểm: ${sub.scoreText}` : 'Chờ chấm';
+    const badgeClass = hasScore
+      ? 'bg-emerald-100 text-emerald-700 border-emerald-200'
+      : 'bg-amber-100 text-amber-700 border-amber-200';
+
+    return `
+      <button type="button" onclick="showResultModalById('${sub.id}')"
+        class="w-full text-left rounded-xl border border-slate-200 bg-white p-4 hover:border-indigo-300 hover:bg-indigo-50/40 transition flex items-center justify-between gap-3">
+        <div>
+          <div class="font-semibold text-slate-800">${sub.examTitle || 'Bài luyện đề'}</div>
+          <div class="text-xs text-slate-500 mt-1">
+            Nộp lúc: ${sub.submittedAt || ''}
+            ${sub.gradedAt ? ` • Đã chấm: ${sub.gradedAt}` : ''}
+          </div>
+          ${sub.feedback ? `<div class="text-xs text-emerald-700 mt-1 line-clamp-1">Nhận xét: ${sub.feedback}</div>` : ''}
+        </div>
+        <span class="shrink-0 px-3 py-1 rounded-full text-xs font-semibold border ${badgeClass}">
+          ${badgeText}
+        </span>
+      </button>
+    `;
+  }).join('');
+}
+
+function showResultModalById(submissionId) {
+  const sub = (state.submissions || []).find((s) => String(s.id) === String(submissionId));
+  if (sub && typeof showResultModal === 'function') {
+    showResultModal(sub);
+  }
+}
+
+// Tự động cập nhật khung lịch sử học sinh khi dữ liệu cloud thay đổi hoặc khi đăng nhập
+const _origCloudUpdated = window.onCloudSubmissionsUpdated;
+window.onCloudSubmissionsUpdated = function (list) {
+  if (typeof _origCloudUpdated === 'function') _origCloudUpdated(list);
+  renderStudentSubmissionHistory();
+};
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(renderStudentSubmissionHistory, 800);
+});
     </script>
 </body>
 </html>
