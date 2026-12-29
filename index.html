@@ -1934,9 +1934,8 @@ async function saveTeacherGrade(subId) {
 
 function ensureStudentHistoryBox() {
   let wrap = document.getElementById('student-history-section');
-  const isStudent = Boolean(state.currentUser || role === 'student') && !['teacher', 'admin', 'gv'].includes(role);
     const role = String(state.currentUser?.role || '').toLowerCase();
-  const isStudent = !!state.currentUser && !['teacher', 'admin', 'gv'].includes(role);
+  const isStudent = Boolean(state.currentUser || role === 'student') && !['teacher', 'admin', 'gv'].includes(role);
 
   if (!wrap) {
     wrap = document.createElement('section');
