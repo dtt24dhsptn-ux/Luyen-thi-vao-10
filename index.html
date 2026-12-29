@@ -1938,10 +1938,6 @@ function ensureStudentHistoryBox() {
   const isStudent = !!state.currentUser && !['teacher', 'admin', 'gv'].includes(role);
 
   if (!wrap) {
-    const mainEl = document.querySelector('main');
-    const footerEl = document.querySelector('footer');
-    if (!mainEl) return null;
-
     wrap = document.createElement('section');
     wrap.id = 'student-history-section';
     wrap.className = 'glass-card rounded-2xl p-6 mt-6 max-w-5xl mx-auto w-full';
@@ -1949,17 +1945,21 @@ function ensureStudentHistoryBox() {
       <h3 class="font-bold text-lg text-slate-900 mb-3">Lịch Sử Bài Làm Của Tôi</h3>
       <div id="student-history-list" class="space-y-3"></div>
     `;
+  }
 
-    if (footerEl && footerEl.parentNode) {
+  const footerEl = document.querySelector('footer');
+  if (footerEl && footerEl.parentNode) {
+    if (wrap.parentNode !== footerEl.parentNode || wrap.nextElementSibling !== footerEl) {
       footerEl.parentNode.insertBefore(wrap, footerEl);
-    } else {
-      mainEl.appendChild(wrap);
     }
+  } else if (wrap.parentNode !== document.body) {
+    document.body.appendChild(wrap);
   }
 
   wrap.classList.toggle('hidden', !isStudent);
+  wrap.style.display = isStudent ? 'block' : 'none';
   return document.getElementById('student-history-list');
-    }
+}
 function renderStudentSubmissionHistory() {
  const role = String(state.currentUser?.role || '').toLowerCase();
 if (!container || !state.currentUser || ['teacher', 'admin', 'gv'].includes(role)) return;
