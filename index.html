@@ -2102,7 +2102,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('input', (e) => {
     if (e.target && e.target.id === 'bgm-volume' && masterGain) {
-      masterGain.gain.value = Number(e.target.value) * 0.25;
+      masterGain.gain.value = Number(e.target.value) * 0.5;
     }
   });
 
