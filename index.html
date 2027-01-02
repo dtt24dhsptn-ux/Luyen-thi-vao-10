@@ -2019,5 +2019,95 @@ window.addEventListener('DOMContentLoaded', () => {
   setTimeout(renderStudentSubmissionHistory, 800);
 });
     </script>
+<!-- Nút nhạc nền chill nổi góc dưới trái -->
+<div id="bgm-floating-bar" class="fixed bottom-4 left-4 z-40 flex items-center gap-2 rounded-full border border-indigo-200 bg-white/90 px-3 py-2 shadow-lg backdrop-blur-sm">
+  <button type="button" id="bgm-toggle-btn" class="text-xs sm:text-sm font-medium text-slate-700 hover:text-indigo-700 whitespace-nowrap">
+    🎵 Nhạc chill: Tắt
+  </button>
+  <input id="bgm-volume" type="range" min="0" max="1" step="0.05" value="0.2" class="w-16 sm:w-20 accent-indigo-600" aria-label="Âm lượng nhạc nền">
+</div>
+        <script>
+(() => {
+  let ctx = null;
+  let masterGain = null;
+  let timerId = null;
+  let isPlaying = false;
+
+  // Vòng hợp âm lo-fi nhẹ nhàng (Cmaj7 - Am7 - Fmaj7 - G6)
+  const chords = [
+    [261.63, 329.63, 392.00, 493.88],
+    [220.00, 261.63, 329.63, 392.00],
+    [174.61, 220.00, 261.63, 349.23],
+    [196.00, 246.94, 293.66, 329.63],
+  ];
+  let step = 0;
+
+  function ensureAudio() {
+    if (ctx) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    ctx = new AudioCtx();
+    masterGain = ctx.createGain();
+    const vol = Number(document.getElementById('bgm-volume')?.value ?? 0.2);
+    masterGain.gain.value = vol * 0.25;
+    masterGain.connect(ctx.destination);
+  }
+
+  function playChord() {
+    if (!ctx || !masterGain || !isPlaying) return;
+    const now = ctx.currentTime;
+    const notes = chords[step % chords.length];
+    step++;
+
+    notes.forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(0.08 / notes.length, now + 0.8);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 4.2);
+
+      osc.connect(gain);
+      gain.connect(masterGain);
+      osc.start(now);
+      osc.stop(now + 4.3);
+    });
+  }
+
+  function setBGM(enable) {
+    try {
+      if (enable) {
+        ensureAudio();
+        if (ctx.state === 'suspended') ctx.resume();
+        isPlaying = true;
+        playChord();
+        clearInterval(timerId);
+        timerId = setInterval(playChord, 4000);
+      } else {
+        isPlaying = false;
+        clearInterval(timerId);
+        timerId = null;
+      }
+      const btn = document.getElementById('bgm-toggle-btn');
+      if (btn) btn.textContent = isPlaying ? '🎵 Nhạc chill: Bật' : '🎵 Nhạc chill: Tắt';
+    } catch (_) {}
+  }
+
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'bgm-toggle-btn') {
+      setBGM(!isPlaying);
+    }
+  });
+
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.id === 'bgm-volume' && masterGain) {
+      masterGain.gain.value = Number(e.target.value) * 0.25;
+    }
+  });
+
+  window.stopExamBGM = () => setBGM(false);
+})();
+    </script>
 </body>
 </html>
