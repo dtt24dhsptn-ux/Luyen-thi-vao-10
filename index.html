@@ -1509,7 +1509,8 @@ Hãy trình bày rõ ràng theo cấu trúc:
                     examTitle: activeExam.title,
                     submittedAt: new Date().toLocaleString('vi-VN'),
                     scoreText: 'Chờ chấm',
-                    answerPreview: combinedAnswer.substring(0, 300),
+                    answerPreview: combinedAnswer,
+answerFull: combinedAnswer,
                     feedback
                 };
                 state.submissions.unshift(submission);
